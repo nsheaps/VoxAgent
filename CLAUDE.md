@@ -56,7 +56,8 @@ mise run build               # nx run-many -t build
 mise run check:pins          # exact pins for mise tools and package.json dependencies
 mise run security            # gitleaks (history + tree) and osv-scanner (bun.lock); needs network for api.osv.dev
 mise run format              # prettier --write .
-mise run docs:dev            # docs site with live reload (apps/docs); `mise run build` builds and link-checks it
+mise run docs:dev            # docs site with live reload (apps/docs)
+mise run docs:build          # build the docs site and link-check it (also part of `mise run build`)
 mise exec -- bun run test:unit packages/protocol   # a subset while doing TDD
 ```
 
@@ -73,7 +74,7 @@ Each workspace has `nx.tags` in its `package.json`, a reference page at `docs/re
 
 ## CI
 
-- `ci.yml` calls reusable `_lint`, `_typecheck`, `_test-unit`, `_test-integration`, `_build` and `_security`; `pr-title.yml` checks the Conventional Commit title.
+- `ci.yml` calls reusable `_lint`, `_typecheck`, `_test-unit`, `_test-integration`, `_build`, `_security` and `_docs` (builds and link-checks the docs site, uploads a Pages artifact); `deploy-docs` (`_deploy-docs.yml`) runs on push to `main` only and publishes it, or emits `::warning::` and skips while GitHub Pages is not enabled (Q-1); `pr-title.yml` checks the Conventional Commit title.
 - Every `run:` step is ONE command, `mise run <task>`; `scripts/ci/no-inline-logic.ts` (part of `lint`) fails a step with `&&`, `;` or several lines. Put logic in a mise task or `scripts/ci/*.ts` with a test beside it.
 - `scripts/ci/no-fake-green.ts` (part of `lint`) fails `if-no-files-found: warn|ignore`, `continue-on-error`, and swallowed `release upload`; unbuilt work is a job that emits `::warning::`.
 - `scripts/ci/check-required-checks.ts` (every `ci.yml` job must be a required check in `.github/settings.yml`) exists and is tested but is not wired into `lint` until `.github/settings.yml` lands (needs the repo-settings automation and owner decision Q-3).

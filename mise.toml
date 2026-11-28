@@ -76,6 +76,14 @@ run = "bun run format"
 description = "Docs site (apps/docs) with live reload; content is generated from docs/"
 run = "bun run --cwd apps/docs dev"
 
+[tasks."docs:build"]
+description = "Build the docs site (apps/docs) from docs/ and link-check the output"
+run = "bun run --cwd apps/docs build"
+
+[tasks."pages:status"]
+description = "Is GitHub Pages enabled with the Actions source? Writes enabled=true|false to $GITHUB_OUTPUT, ::warning:: when not (needs GITHUB_TOKEN, GITHUB_REPOSITORY)"
+run = "bun scripts/ci/pages-status.ts"
+
 [tasks.check]
 description = "Full local quality gate: the jobs CI runs"
 depends = ["lint", "typecheck", "test", "build", "security"]

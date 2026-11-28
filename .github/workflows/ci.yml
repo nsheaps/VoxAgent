@@ -34,3 +34,16 @@ jobs:
 
   security:
     uses: ./.github/workflows/_security.yml
+
+  docs:
+    uses: ./.github/workflows/_docs.yml
+
+  # main only; a skipped job counts as passing for a required check on PRs.
+  deploy-docs:
+    needs: [lint, typecheck, test-unit, test-integration, build, security, docs]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/_deploy-docs.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

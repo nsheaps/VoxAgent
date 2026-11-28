@@ -45,3 +45,43 @@ describe('.github/workflows', () => {
     }
   });
 });
+
+describe('docs deploy', () => {
+  const ci = readFileSync(path.join(workflows, 'ci.yml'), 'utf8');
+  const jobsBlock = ci.slice(ci.indexOf('\njobs:'));
+  const jobIds = [...jobsBlock.matchAll(/^ {2}([\w-]+):\s*$/gm)].map((m) => m[1] ?? '');
+  const deployBlock = jobsBlock.slice(jobsBlock.indexOf('  deploy-docs:'));
+
+  it('runs only on pushes to main', () => {
+    expect(deployBlock).toMatch(
+      /if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/,
+    );
+  });
+
+  it('waits for every other ci.yml job', () => {
+    const needs = /needs: \[([^\]]*)\]/
+      .exec(deployBlock)?.[1]
+      ?.split(',')
+      .map((s) => s.trim());
+    const others = jobIds.filter((id) => id !== 'deploy-docs');
+    expect(others).toContain('docs');
+    expect([...(needs ?? [])].sort()).toEqual([...others].sort());
+  });
+
+  it('is the only place that gets Pages write permissions', () => {
+    for (const file of files) {
+      const text = readFileSync(path.join(workflows, file), 'utf8');
+      const grantsPages = /^\s*pages:\s*write/m.test(text);
+      expect(grantsPages, file).toBe(['_deploy-docs.yml', 'ci.yml'].includes(file));
+    }
+  });
+
+  it('checks that Pages is enabled before deploying', () => {
+    const deploy = readFileSync(path.join(workflows, '_deploy-docs.yml'), 'utf8');
+    const statusAt = deploy.indexOf('mise run pages:status');
+    const deployAt = deploy.indexOf('actions/deploy-pages');
+    expect(statusAt).toBeGreaterThan(-1);
+    expect(deployAt).toBeGreaterThan(statusAt);
+    expect(deploy).toContain("if: steps.pages.outputs.enabled == 'true'");
+  });
+});
