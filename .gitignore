@@ -41,3 +41,7 @@ blob-report/
 .claude/settings.local.json
 .claude/worktrees/
 .vitest/
+
+# Docs site (generated from docs/ by apps/docs/scripts/sync-content.ts)
+apps/docs/src/content/docs/
+apps/docs/.astro/

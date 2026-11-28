@@ -8,3 +8,5 @@ LICENSE
 **/LICENSE
 # Deliberately broken fixtures for the lint meta-test.
 tools/boundary-fixtures/
+apps/docs/src/content/docs/
+apps/docs/.astro/

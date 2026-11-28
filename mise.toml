@@ -72,6 +72,10 @@ run = [
 description = "prettier --write ."
 run = "bun run format"
 
+[tasks."docs:dev"]
+description = "Docs site (apps/docs) with live reload; content is generated from docs/"
+run = "bun run --cwd apps/docs dev"
+
 [tasks.check]
 description = "Full local quality gate: the jobs CI runs"
 depends = ["lint", "typecheck", "test", "build", "security"]
