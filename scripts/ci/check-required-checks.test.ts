@@ -65,6 +65,8 @@ jobs:
     uses: ./.github/workflows/_lint.yml
   build:
     uses: ./.github/workflows/_build.yml
+  deploy-docs:
+    uses: ./.github/workflows/_deploy-docs.yml
 `;
 const reusable = (name: string) =>
   `name: ${name}\non:\n  workflow_call:\njobs:\n  run:\n    name: ${name}\n`;
@@ -113,7 +115,7 @@ describe('check-required-checks CLI', () => {
     writeFileSync(file, text.replace(from, to));
   };
 
-  it('passes when every job is a required check', () => {
+  it('passes when every job but the optional ones is a required check', () => {
     const result = run(repo());
     expect(result.stderr).toBe('');
     expect(result.status).toBe(0);

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { OPTIONAL_CI_JOBS } from './check-required-checks';
 import { ALLOWLIST, findInlineLogic } from './no-inline-logic';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -66,6 +67,10 @@ describe('docs deploy', () => {
     const others = jobIds.filter((id) => id !== 'deploy-docs');
     expect(others).toContain('docs');
     expect([...(needs ?? [])].sort()).toEqual([...others].sort());
+  });
+
+  it('is an explicit optional check, so a future require-checks ruleset cannot block PRs on it', () => {
+    expect(OPTIONAL_CI_JOBS['deploy-docs']).toMatch(/main only/);
   });
 
   it('is the only place that gets Pages write permissions', () => {
