@@ -15,3 +15,4 @@ Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | 
 | [0007](0007-local-speech.md)                | Local speech engines               | decision     | proposed |
 | [0008](0008-observability-and-analytics.md) | Observability and analytics        | decision     | proposed |
 | [0009](0009-harness-attachment-modes.md)    | Harness attachment modes           | decision     | proposed |
+| [0010](0010-platform-adapter-packs.md)      | Platform adapter packs             | decision     | proposed |
