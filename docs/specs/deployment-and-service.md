@@ -2,7 +2,7 @@
 
 - Status: draft
 - Area: `VA-DEPLOY` ([feature doc](../product/features/deployment-and-service.md), [matrix](../product/feature-matrix.md#deploy-deployment-and-service))
-- Related decisions: [0003 service and desktop shell](../decisions/0003-service-and-desktop-shell.md), [0004 backend runtime](../decisions/0004-backend-runtime.md), [0005 UI and docs frameworks](../decisions/0005-ui-and-docs-frameworks.md), [0011 Kubernetes session pods](../decisions/0011-kubernetes-session-pods.md) (all `proposed`)
+- Related decisions: [0003 service and desktop shell](../decisions/0003-service-and-desktop-shell.md), [0004 backend runtime](../decisions/0004-backend-runtime.md), [0005 UI and docs frameworks](../decisions/0005-ui-and-docs-frameworks.md) (UI framework `accepted`: Svelte 5), [0011 Kubernetes session pods](../decisions/0011-kubernetes-session-pods.md) (the others `proposed`)
 - Depends on: [agent harness and tools spec](agent-harness-and-tools.md) (auth), [meeting join and platforms spec](meeting-join-and-platforms.md) (sessions, bot workers)
 - Owner questions this spec depends on: Q-5, Q-13, Q-15, Q-16, Q-17, Q-21 (see [Assumptions](#9-assumptions-on-open-questions))
 

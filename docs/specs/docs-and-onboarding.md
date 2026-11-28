@@ -2,7 +2,7 @@
 
 - Status: draft
 - Area: `VA-DOCS` ([feature doc](../product/features/docs-and-onboarding.md), [matrix](../product/feature-matrix.md#docs-docs-and-onboarding))
-- Related decisions: [0005 UI and docs frameworks](../decisions/0005-ui-and-docs-frameworks.md) (`proposed`)
+- Related decisions: [0005 UI and docs frameworks](../decisions/0005-ui-and-docs-frameworks.md) (UI framework `accepted`: Svelte 5; docs site `proposed`)
 - Existing code: the docs site in `apps/docs` ([reference page](../reference/apps/docs.md))
 - Depends on: [deployment](deployment-and-service.md) (self-test, egress allow-lists), [agent harness and tools](agent-harness-and-tools.md) (setup, OpenAPI, MCP tools), [meeting join](meeting-join-and-platforms.md) (platform capabilities, failure reasons), [voice pipeline](voice-pipeline.md) (timing settings), [analytics, metrics and privacy](analytics-metrics-privacy.md) (event catalogue, data-flow view) specs
 - Owner questions this spec depends on: Q-6, Q-10, Q-15, Q-31, Q-34, Q-35, Q-36, Q-37 (see [Assumptions](#10-assumptions-on-open-questions))

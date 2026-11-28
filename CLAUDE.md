@@ -30,6 +30,7 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes, …) join and tak
 - **Nx** runs per-package targets (`build`, `typecheck`). Lint, format and tests run once from the root (`eslint .`, `prettier --check .`, `vitest`).
 - **TypeScript strict** everywhere (also `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`): no `any`, no `@ts-ignore`/`@ts-expect-error`/`@ts-nocheck` (ESLint errors). **Pinned to 6.0.x, not 7.x:** typescript-eslint 8.x peers on `typescript <6.1.0`; bump both together (Renovate rule in `renovate.json`).
 - **Vitest** with `unit` (`*.test.ts`) and `integration` (`*.integration.test.ts`) projects. **ESLint** flat config (`tools/lint/eslint-config.js`, with `@nx/enforce-module-boundaries`) + **Prettier**.
+- **UI: Svelte 5 (runes) on Vite**, owner answer to Q-19 ([decision 0005](docs/decisions/0005-ui-and-docs-frameworks.md)). One `packages/ui` (`scope:client`, `platform:web`) built by `apps/web` as a plain Vite SPA (no SvelteKit); `voxagentd` serves it and the Tauri window loads it. The first UI PR adds `eslint-plugin-svelte`, `prettier-plugin-svelte`, `svelte-check` (in `typecheck`), `@testing-library/svelte`, Playwright with axe, and a `.svelte` boundary fixture, plus the `packages/ui` and `apps/web` rows in the package table below.
 - release-it with Conventional Commits is planned (later PR).
 
 ## Architecture rules (NEVER VIOLATE)
