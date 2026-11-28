@@ -9,7 +9,7 @@ A **harness** is the program that runs the agent's reasoning and tools (Claude C
 ### VA-AGENT-01 Claude Code harness
 
 - **What:** Claude Code can drive a VoxAgent agent: join, listen, speak, chat and use the other call tools.
-- **Why:** The most documented harness in both reference products ([VC §2.2][vc-harness], [VX §6][vx-mcp]).
+- **Why:** The most documented harness in both reference products ([VC §2.2][vc-harness], [VX §6][vx-mcp]). The owner's Q-6 answer puts Claude first: it is the first harness delivered and the reference for the other harnesses' acceptance criteria.
 - **User story:** As a Claude Code user, I tell my session "join this call" and it does, keeping my project context.
 - **Acceptance sketch:** Set up by VA-AGENT-07; a scripted call covers join, listen, speak, chat and leave.
 - **Edge cases:** Several Claude Code sessions on one machine, each a different agent. The session ends while in a call (the session leaves, VA-JOIN-15).
@@ -18,10 +18,28 @@ A **harness** is the program that runs the agent's reasoning and tools (Claude C
 ### VA-AGENT-02 OpenCode harness
 
 - **What:** As VA-AGENT-01, for OpenCode.
-- **Why:** The owner names OpenCode; neither reference product documents it ([VC §2.2][vc-harness]). Shipping two harnesses at MVP proves the product is harness-agnostic. MVP harness set is owner question Q-6.
+- **Why:** The owner names OpenCode; neither reference product documents it ([VC §2.2][vc-harness]). In scope per the owner's Q-6 answer ("Claude at first, but all others mentioned are in scope").
 - **User story:** As an OpenCode user, I get the same call experience as a Claude Code user.
 - **Acceptance sketch:** The same scripted call as VA-AGENT-01 passes.
 - **Edge cases:** Harness features that differ (for example how custom commands are installed).
+- **Privacy:** As VA-AGENT-01.
+
+### VA-AGENT-03 Codex harness
+
+- **What:** As VA-AGENT-01, for Codex.
+- **Why:** A parity item: Vibeconferencing ships it with manual MCP setup ([VC §2.2][vc-harness]). In scope per the owner's Q-6 answer.
+- **User story:** As a Codex user, I get the same call experience as a Claude Code user.
+- **Acceptance sketch:** The same scripted call as VA-AGENT-01 passes, and the shared harness conformance suite passes.
+- **Edge cases:** Codex custom prompts are deprecated in favour of skills, so the join command is a skill.
+- **Privacy:** As VA-AGENT-01.
+
+### VA-AGENT-04 Hermes harness
+
+- **What:** As VA-AGENT-01, for Hermes ([Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research, confirmed by the owner under Q-7).
+- **Why:** Named by the owner and documented by neither reference product. In scope per the owner's Q-6 answer.
+- **User story:** As a Hermes user, I get the same call experience as a Claude Code user.
+- **Acceptance sketch:** The same scripted call as VA-AGENT-01 passes, and the shared harness conformance suite passes.
+- **Edge cases:** Hermes has its own approval modes; setup never turns them off.
 - **Privacy:** As VA-AGENT-01.
 
 ### VA-AGENT-05 Any MCP client or HTTP agent
@@ -115,12 +133,6 @@ A **harness** is the program that runs the agent's reasoning and tools (Claude C
 - **Privacy:** Core privacy control.
 
 ## v1
-
-### VA-AGENT-03 Codex harness and VA-AGENT-04 Hermes harness
-
-- **What:** As VA-AGENT-01, for Codex and for Hermes.
-- **Why:** Codex is a parity item (shipped upstream with manual setup, [VC §2.2][vc-harness]); Hermes is named by the owner and documented by neither product. Which Hermes is meant is owner question Q-7.
-- **Acceptance sketch:** The same scripted call passes for each.
 
 ### VA-AGENT-11 Live event stream
 

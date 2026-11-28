@@ -79,9 +79,9 @@ Targets are the product team's default. Items that need the owner are listed in 
 | ID          | Feature                                                                                                                                           | Vibeconf                             | Vexa                                                 | Target   | Kind      | Rationale                                                                                    | Source                                   |
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------- | :--------------------------------------------------- | :------- | :-------- | :------------------------------------------------------------------------------------------- | :--------------------------------------- |
 | VA-AGENT-01 | Claude Code harness                                                                                                                               | shipped                              | shipped (agent runner, self-host only)               | MVP      | parity    | Most documented harness in both.                                                             | [VC §2.2][vc-harness], [VX §6][vx-mcp]   |
-| VA-AGENT-02 | OpenCode harness                                                                                                                                  | none                                 | none                                                 | MVP      | diff      | Owner names it; neither product documents it. Proves harness-agnostic at MVP.                | [VC §3][vc-gaps]                         |
-| VA-AGENT-03 | Codex harness                                                                                                                                     | shipped (manual MCP setup)           | beta (named only)                                    | v1       | parity    | Upstream parity item.                                                                        | [VC §2.2][vc-harness], [VX §6][vx-mcp]   |
-| VA-AGENT-04 | Hermes harness                                                                                                                                    | none                                 | none                                                 | v1       | diff      | Owner names it; neither product documents it.                                                | [VC §3][vc-gaps]                         |
+| VA-AGENT-02 | OpenCode harness                                                                                                                                  | none                                 | none                                                 | MVP      | diff      | Owner names it; neither product documents it. In scope per Q-6.                              | [VC §3][vc-gaps]                         |
+| VA-AGENT-03 | Codex harness                                                                                                                                     | shipped (manual MCP setup)           | beta (named only)                                    | MVP      | parity    | Upstream parity item; in scope per Q-6.                                                      | [VC §2.2][vc-harness], [VX §6][vx-mcp]   |
+| VA-AGENT-04 | Hermes harness                                                                                                                                    | none                                 | none                                                 | MVP      | diff      | Owner names it (Hermes Agent, Q-7); in scope per Q-6.                                        | [VC §3][vc-gaps]                         |
 | VA-AGENT-05 | Any MCP client or HTTP agent can drive a session                                                                                                  | beta (claimed, undocumented)         | shipped (MCP clients)                                | MVP      | parity    | The contract that makes the product harness-agnostic.                                        | [VC §2.2][vc-harness], [VX §6][vx-mcp]   |
 | VA-AGENT-06 | Harness selection per agent (which harness drives which agent)                                                                                    | planned (#231)                       | none                                                 | MVP      | diff      | Needed once more than one harness is supported.                                              | [VC §1][vc-sum]                          |
 | VA-AGENT-07 | One-step harness setup (writes the harness's MCP config and a join command)                                                                       | shipped (Claude Code)                | none                                                 | MVP      | parity    | Upstream onboarding strength; we extend it to every supported harness.                       | [VC §2.2][vc-harness]                    |
@@ -205,8 +205,7 @@ flowchart TB
     speak["Speak: pluggable TTS, voices - MVP"]
   end
   subgraph Agents["Agent harnesses (AGENT)"]
-    cc["Claude Code, OpenCode - MVP"]
-    cx["Codex, Hermes - v1"]
+    cc["Claude Code first, then OpenCode, Codex, Hermes - MVP"]
     any["Any MCP or HTTP agent - MVP"]
     perm["Permissions and untrusted-input policy - MVP"]
   end
@@ -237,8 +236,8 @@ flowchart TB
 
 | Target   | Count   |
 | :------- | :------ |
-| MVP      | 63      |
-| v1       | 41      |
+| MVP      | 65      |
+| v1       | 39      |
 | later    | 20      |
 | non-goal | 5       |
 | **All**  | **129** |
@@ -248,8 +247,8 @@ flowchart TB
 These are also in [docs/decisions/OPEN-QUESTIONS.md](../decisions/OPEN-QUESTIONS.md) with the default we proceed with.
 
 1. **Q-5** MVP deployment scope: does the MVP need the native background service and tray on both macOS and Linux (VA-DEPLOY-04 to 07), or may it ship container and Compose first?
-2. **Q-6** Which harnesses are in the MVP? Default: Claude Code and OpenCode (VA-AGENT-01, 02); Codex and Hermes in v1.
-3. **Q-7** Which "Hermes" is meant (product and link)? Neither inventory covers it.
+2. **Q-6** (answered 2026-11-28) Which harnesses are in the MVP? Owner: "Claude at first, but all others mentioned are in scope". VA-AGENT-01 to 04 are MVP, Claude Code first.
+3. **Q-7** (answered) Which "Hermes" is meant? Owner: [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research.
 4. **Q-8** Platform order after Google Meet: Zoom, Teams and Jitsi in v1; Slack, WhatsApp, Telegram, phone and Discord later?
 5. **Q-9** AI disclosure on join (VA-PRIV-01): always on, or may a user turn it off?
 6. **Q-10** Where does default-on analytics go for non-enterprise users (a project-run collector, or nothing until the user configures one)? A project-run collector means data leaves the machine by default.

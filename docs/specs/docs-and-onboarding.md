@@ -209,7 +209,7 @@ Wizard progress (`SetupState`) is service state, not a setting; it is reset by "
 
 ### VA-DOCS-03 Quickstart per harness (MVP)
 
-- **AC1** There is one quickstart page per harness supported in the release: Claude Code and OpenCode in the MVP (Q-6), plus one for "any MCP client or HTTP agent" (`VA-AGENT-05`); Codex and Hermes pages arrive with `VA-AGENT-03` and `04` in v1.
+- **AC1** There is one quickstart page per harness supported in the release: Claude Code, OpenCode, Codex and Hermes in the MVP (`VA-AGENT-01` to `04`, Q-6), plus one for "any MCP client or HTTP agent" (`VA-AGENT-05`). A harness's page ships with that harness; Claude Code's comes first.
 - **AC2** Each page has the sections: Before you start, Install, Connect (`voxagent setup`), First call, Recommended permission settings, What your model provider receives, Undo (`voxagent setup --undo`).
 - **AC3** "First call" uses the local test meeting first (self-test `test_meeting`), then a real meeting link.
 - **AC4** "Recommended permission settings" lists that harness's settings for the standing instruction and its own tools (agent harness spec §8 item 5) and states that VoxAgent cannot enforce what the harness does with its own tools in attached mode (decision 0009).
@@ -283,7 +283,7 @@ Wizard progress (`SetupState`) is service state, not a setting; it is reset by "
 - **AC3** The page explains how the latency budget (voice spec §8) relates to the turn settings and links the latency metrics.
 - **AC4** Recipes for common situations (a fast-talking group, a noisy room, a quiet one-to-one) list the settings to change, each verified with the turn-taking simulator (voice spec §10).
 
-The v1 additions to MVP requirements are the Codex and Hermes quickstarts (`VA-DOCS-03.AC1`), the Kubernetes deployment guide (`VA-DOCS-05.AC1`) and the `voxagentd backup` section (`VA-DOCS-05.AC2`).
+The v1 additions to MVP requirements are the Kubernetes deployment guide (`VA-DOCS-05.AC1`) and the `voxagentd backup` section (`VA-DOCS-05.AC2`).
 
 ## 8. Verification
 
@@ -307,7 +307,7 @@ The v1 additions to MVP requirements are the Codex and Hermes quickstarts (`VA-D
 
 | Q    | Assumption in this spec                                                                                                                                          |
 | :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q-6  | MVP quickstarts: Claude Code, OpenCode and the generic MCP or HTTP client; Codex and Hermes in v1.                                                               |
+| Q-6  | Answered: Claude Code first; OpenCode, Codex and Hermes are also MVP, so all four get MVP quickstarts, plus the generic MCP or HTTP client.                      |
 | Q-10 | The wizard's analytics step shows that events stay local until a destination is set.                                                                             |
 | Q-15 | Deployment guides describe login start on macOS and login start (optional boot with lingering) on Linux.                                                         |
 | Q-31 | Real-platform walk-throughs of the quickstarts use the owner's or a tester's own accounts until project test accounts exist.                                     |
