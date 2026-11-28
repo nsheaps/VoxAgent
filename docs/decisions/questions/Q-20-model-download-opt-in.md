@@ -1,7 +1,9 @@
 # Q-20: Model downloads: opt-in and hosts
 
-- **Status:** open
+- **Status:** answered
 - **Needed by:** stack decisions
+- **Date answered:** 2026-11-28
+- **Answer:** Owner's words: "Q20 your answer is good". Accepted the default: "Explicit opt-in; Hugging Face and project release hosts." Model downloads need explicit opt-in, and Hugging Face and the project's release hosts are acceptable (owner, 2026-11-28).
 
 ## Question
 

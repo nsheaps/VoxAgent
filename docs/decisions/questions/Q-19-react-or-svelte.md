@@ -1,7 +1,9 @@
 # Q-19: React or Svelte/Solid for the UI
 
-- **Status:** open
+- **Status:** answered
 - **Needed by:** stack decisions
+- **Date answered:** 2026-11-28
+- **Answer:** Owner's words: "Svelte then" (in reply to a pros and cons comparison). Reading: Svelte is the UI framework; the default React is replaced (owner, 2026-11-28). A decision-record update follows in a separate PR.
 
 ## Question
 
