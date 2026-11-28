@@ -4,7 +4,8 @@ What VoxAgent measures, who sees it, and how it treats the people in the call. I
 
 Owner rules ([.claude/rules/privacy-analytics.md](../../../.claude/rules/privacy-analytics.md)):
 
-- One setting disables all product analytics; default on for non-enterprise, off for enterprise. With it off, or with every provider self-hosted or local, VoxAgent sends no data off the machine.
+- One setting disables all product analytics; default on for non-enterprise, off for enterprise. Off means no analytics egress.
+- Zero egress (analytics off, every provider local): VoxAgent connects only to the meeting platform, plus any providers self-hosted on the operator's own hosts; the harness still reaches its own model provider, which VoxAgent does not control (VA-DEPLOY-15).
 - Users see their own usage analytics in the app. Prometheus `/metrics` is separate, local, and never pushed anywhere by default.
 - Transcripts, audio and secrets never go into analytics events. Every event is documented in the spec.
 
@@ -32,7 +33,7 @@ Three kinds of data are kept apart throughout:
 ### VA-OBS-02 Self-hosted or local analytics destination
 
 - **What:** Analytics can go to a collector the operator runs, or stay local (visible in the app only).
-- **Why:** Owner constraint: fully self-hosted means zero egress.
+- **Why:** Owner constraint: a fully self-hosted deployment sends no analytics off the operator's infrastructure.
 - **User story:** As a self-hoster, I collect my team's usage on my own server.
 - **Acceptance sketch:** Destination is a setting; with no destination set, events are kept locally only (the default we proceed with for Q-10).
 - **Edge cases:** Destination unreachable (bounded local queue; old events dropped, not grown without limit).

@@ -1,6 +1,6 @@
 # Deployment and service
 
-Where VoxAgent runs and how people operate it: a native app on macOS and Linux built around a boot service, a tray icon and a thin UI, and headless deployments as a container, with Docker Compose or on Kubernetes. IDs `VA-DEPLOY-*` from the [feature matrix](../feature-matrix.md#deploy-deployment-and-service).
+Where VoxAgent runs and how people operate it: a native app on macOS and Linux built around a background service, a tray icon and a thin UI, and headless deployments as a container, with Docker Compose or on Kubernetes. IDs `VA-DEPLOY-*` from the [feature matrix](../feature-matrix.md#deploy-deployment-and-service).
 
 These are owner constraints ([CLAUDE.md](../../../CLAUDE.md)). For comparison: Vibeconferencing is an Electron desktop app (macOS confirmed, Linux and Windows claimed but unverified) with an AWS "cloud box" VM for always-on use, and depends on a closed vendor-hosted backend for sign-in, rooms and the whiteboard ([VC §0][vc-id], [VC §2.12][vc-deploy]). Vexa ships Docker Compose, a single-container "Lite" and a beta Helm chart, but no native app ([VX §8][vx-deploy]). Which desktop shell and packaging VoxAgent uses is decided in decision records after the stack-options research, not here.
 
@@ -11,18 +11,18 @@ Terms used below:
 
 ## MVP
 
-### VA-DEPLOY-04 Native macOS app with a boot service
+### VA-DEPLOY-04 Native macOS app with a background service
 
-- **What:** On macOS, the service starts at login or boot and keeps running in the background; it owns every session.
+- **What:** On macOS, the service starts at login (owner question Q-15) and keeps running in the background; it owns every session.
 - **Why:** Owner constraint. Vibeconferencing's app is the session: closing it ends the calls ([VC §2.12][vc-deploy]).
 - **User story:** As a Mac user, my scheduled agent joins its 9 am call even if I never opened the VoxAgent window.
 - **Acceptance sketch:** Installs as a signed app; the service starts at login without a visible window; it restarts after a crash; it can be stopped and disabled from the tray and settings.
 - **Edge cases:** OS permissions (microphone, screen recording, accessibility) that must be granted once from a visible UI. Sleep and wake during a call. User logs out.
 - **Privacy:** A background service that can hear calls must be visible: tray icon always present while running, sessions listed (VA-DEPLOY-06).
 
-### VA-DEPLOY-05 Native Linux app with a boot service
+### VA-DEPLOY-05 Native Linux app with a background service
 
-- **What:** As VA-DEPLOY-04, on Linux.
+- **What:** As VA-DEPLOY-04, on Linux; the service starts at login, or at boot when lingering is enabled.
 - **Why:** Owner constraint; Vibeconferencing's Linux support is unverified ([VC §0][vc-id]).
 - **User story:** As a Linux developer, I get the same always-on agent as Mac users.
 - **Acceptance sketch:** Installs on the distributions listed in the deployment guide; service managed by the user's session manager; same behaviour as macOS.
@@ -71,7 +71,7 @@ Terms used below:
 - **Why:** Owner constraint; Vexa's main deployment path ([VX §8][vx-deploy]).
 - **User story:** As a self-hoster, I start a full local stack with one command.
 - **Acceptance sketch:** Documented profiles: minimal, with local voice providers, with metrics. Upgrades keep data.
-- **Privacy:** A profile with every provider local and analytics off makes no external calls (VA-DEPLOY-15).
+- **Privacy:** A profile with every provider local and analytics off connects only to the meeting platform; the harness still reaches its own model provider (VA-DEPLOY-15).
 
 ### VA-DEPLOY-10 Several concurrent sessions
 
