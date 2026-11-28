@@ -1,0 +1,10 @@
+{
+  "name": "@voxagent/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./src/index.ts",
+  "dependencies": { "@voxagent/protocol": "workspace:*", "@voxagent/platform": "workspace:*" },
+  "nx": { "tags": ["scope:shared", "platform:none"] }
+}

@@ -32,6 +32,15 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes, …) join and tak
 - **Vitest** with `unit` (`*.test.ts`) and `integration` (`*.integration.test.ts`) projects. **ESLint** flat config (`tools/lint/eslint-config.js`, with `@nx/enforce-module-boundaries`) + **Prettier**.
 - release-it with Conventional Commits is planned (later PR).
 
+## Architecture rules (NEVER VIOLATE)
+
+Enforced by lint (`tools/lint/eslint-config.js`); `tools/lint/boundaries.integration.test.ts` proves each gate still fails on `tools/boundary-fixtures/`. Never weaken a gate or add an exception to get green. Rationale: [decision 0002](docs/decisions/0002-nx-tag-taxonomy.md).
+
+1. `platform:none` packages NEVER import platform modules: no `bun`/`bun:*`, `fs`/`node:fs`, `node:module`, `@capacitor/*`, `@tauri-apps/*`, `electron` or `electrobun`, whether by `import`, `import()` (a computed specifier is rejected), `require`, `import.meta.require`, `process.getBuiltinModule` or the `Bun` global.
+2. Dependency directions follow the tags: `scope:shared` depends only on shared; `client` on shared and client; `server` on shared and server; `docs` on shared; `platform:none` only on none; `platform:web` on none and web.
+3. Every workspace has exactly one `scope:` and one `platform:` tag in `package.json` `nx.tags`.
+4. No `any`, no `@ts-ignore`/`@ts-expect-error`/`@ts-nocheck`.
+
 ## Key commands
 
 ```bash

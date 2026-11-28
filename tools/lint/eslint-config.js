@@ -22,10 +22,22 @@ import { listWorkspaces } from '../workspace/workspaces.js';
 
 const SOURCE_EXTENSIONS = '{ts,tsx,js,jsx,mjs,cjs,mts,cts}';
 
-/** Allowed dependency directions between tags. */
+/**
+ * Allowed dependency directions between tags (CLAUDE.md architecture rule 2;
+ * docs/decisions/0002-nx-tag-taxonomy.md). Every package carries exactly one
+ * `scope:*` and one `platform:*` tag.
+ */
 export const DEP_CONSTRAINTS = [
   { sourceTag: 'scope:shared', onlyDependOnLibsWithTags: ['scope:shared'] },
+  { sourceTag: 'scope:client', onlyDependOnLibsWithTags: ['scope:shared', 'scope:client'] },
+  { sourceTag: 'scope:server', onlyDependOnLibsWithTags: ['scope:shared', 'scope:server'] },
+  { sourceTag: 'scope:docs', onlyDependOnLibsWithTags: ['scope:shared'] },
   { sourceTag: 'platform:none', onlyDependOnLibsWithTags: ['platform:none'] },
+  { sourceTag: 'platform:web', onlyDependOnLibsWithTags: ['platform:none', 'platform:web'] },
+  {
+    sourceTag: 'platform:native',
+    onlyDependOnLibsWithTags: ['platform:none', 'platform:web', 'platform:native'],
+  },
 ];
 
 const PLATFORM_MESSAGE =
@@ -37,21 +49,26 @@ const PLATFORM_MESSAGE =
  * `fs/promises` are caught by the `^(node:)?fs/` pattern.
  */
 export const PLATFORM_IMPORT_BAN = {
-  paths: ['bun', 'fs', 'node:fs', 'module', 'node:module'].map((name) => ({
-    name,
-    message: PLATFORM_MESSAGE,
-  })),
-  patterns: ['^bun:', '^(node:)?fs/'].map((regex) => ({
-    regex,
-    message: PLATFORM_MESSAGE,
-  })),
+  paths: ['bun', 'fs', 'node:fs', 'module', 'node:module', 'electron', 'electrobun'].map(
+    (name) => ({
+      name,
+      message: PLATFORM_MESSAGE,
+    }),
+  ),
+  patterns: ['^bun:', '^(node:)?fs/', '^@capacitor/', '^@tauri-apps/', '^electrobun/'].map(
+    (regex) => ({
+      regex,
+      message: PLATFORM_MESSAGE,
+    }),
+  ),
 };
 
 /**
  * The same ban as one regular expression, for `import('...')` with a literal
  * specifier. `\x2F` is `/`: esquery selectors cannot contain a raw slash.
  */
-const PLATFORM_MODULE_REGEX = '^(?:bun(?::.*)?|(?:node:)?(?:fs|module)(?:\\x2F.*)?)$';
+const PLATFORM_MODULE_REGEX =
+  '^(?:bun(?::.*)?|(?:node:)?(?:fs|module)(?:\\x2F.*)?|@capacitor\\x2F.*|@tauri-apps\\x2F.*|electron|electrobun(?:\\x2F.*)?)$';
 
 /** @type {import('eslint').Linter.RulesRecord} */
 export const PLATFORM_RULES = {
