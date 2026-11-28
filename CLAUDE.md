@@ -19,7 +19,7 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes, …) join and tak
 
 - Deploy as container, docker compose, k8s, and native app (macOS, Linux).
 - Native app: a **service** starts in the background (at login on macOS; at login, or at boot with lingering, on Linux; Q-15) and owns sessions; the **UI** is a thin client (closing it never disturbs sessions); a **tray icon** talks to the service and opens the UI. UI is also served over web by the backend, and the desktop UI can target a remote backend.
-- TypeScript preferred; another language only where the desktop shell demands it (candidates: Tauri, Wails, Deno, Astro — see decision records).
+- TypeScript preferred everywhere; Rust only in the Tauri 2 desktop shell crate (owner answer Q-16, 2026-11-28; [decision 0003](docs/decisions/0003-service-and-desktop-shell.md), which lists what to specify before Rust code lands).
 - Interchangeable agent harness; TTS/STT via machine tools, local models (e.g. Handy-style), or remote providers.
 - Usage analytics visible to the user; Prometheus metrics for ops.
 

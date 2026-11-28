@@ -21,7 +21,7 @@ Every workspace has exactly one `scope:` and one `platform:` tag in `package.jso
 
 - `scope:shared` depends on shared only; `scope:client` on shared and client; `scope:server` on shared and server; `scope:docs` on shared.
 - `platform:none` depends on none only; `platform:web` on none and web; `platform:native` on none, web and native.
-- `platform:none` packages may not import `bun`, `fs`, `node:*` module APIs, `@capacitor/*`, `@tauri-apps/*`, `electron` or `electrobun` (static, dynamic, `require`, the `Bun` global). The desktop shell candidates are listed so that choosing one later does not silently open a hole.
+- `platform:none` packages may not import `bun`, `fs`, `node:*` module APIs, `@capacitor/*`, `@tauri-apps/*`, `electron` or `electrobun` (static, dynamic, `require`, the `Bun` global). The desktop shell candidates are listed so that choosing one later does not silently open a hole. Tauri 2 is now the owner-approved shell ([decision 0003](0003-service-and-desktop-shell.md), Q-16); all four stay banned, and the tags for `apps/desktop` and its Rust crate are follow-up R-3 there.
 - Enforced by `tools/lint/eslint-config.js` (`@nx/enforce-module-boundaries` and `no-restricted-*`) and proven by `tools/lint/boundaries.integration.test.ts` against `tools/boundary-fixtures/`.
 
 ## Consequences
