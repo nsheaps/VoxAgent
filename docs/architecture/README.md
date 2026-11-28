@@ -4,12 +4,13 @@ The "architecture" phase of the [workflow](../process/workflow.md): how the requ
 
 ## Views
 
-| View                                | Shows                                                                                          | Status |
-| :---------------------------------- | :--------------------------------------------------------------------------------------------- | :----- |
-| [System context](system-context.md) | VoxAgent as one box: the people and outside systems it talks to, and what crosses each line    | draft  |
-| [Containers](containers.md)         | The processes and stores inside one deployment: service, bot workers, clients, speech, storage | draft  |
+| View                                | Shows                                                                                             | Status |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------ | :----- |
+| [System context](system-context.md) | VoxAgent as one box: the people and outside systems it talks to, and what crosses each line       | draft  |
+| [Containers](containers.md)         | The processes and stores inside one deployment: service, bot workers, clients, speech, storage    | draft  |
+| [Runtime views](runtime.md)         | Session lifecycle, voice pipeline data flow, listen loop and harness interaction, service restart | draft  |
 
-<!-- TODO: add the runtime views, deployment views and the module map as their PRs merge. -->
+<!-- TODO: add the deployment views and the module map as their PRs merge. -->
 
 ## Principles
 
