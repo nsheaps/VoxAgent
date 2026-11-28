@@ -6,6 +6,9 @@
 - Owner review requested: yes/no
 
 ## Context
+
 ## Options considered
+
 ## Decision
+
 ## Consequences

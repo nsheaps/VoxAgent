@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# PRs: a new push cancels the previous run. main: one shared group with no
+# cancellation, so no run on main is cancelled mid-release.
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'ci-cd-main' || format('ci-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    uses: ./.github/workflows/_lint.yml
+
+  typecheck:
+    uses: ./.github/workflows/_typecheck.yml
+
+  test-unit:
+    uses: ./.github/workflows/_test-unit.yml
+
+  test-integration:
+    uses: ./.github/workflows/_test-integration.yml
+
+  build:
+    uses: ./.github/workflows/_build.yml
+
+  security:
+    uses: ./.github/workflows/_security.yml

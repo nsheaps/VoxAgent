@@ -1,0 +1,46 @@
+{
+  "name": "voxagent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Let AI agents join and take part in voice conferences.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nsheaps/VoxAgent.git"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "nx run-many -t build",
+    "lint": "bun run lint:code && bun run lint:format && bun run lint:workflows && bun run check:pins",
+    "lint:code": "nx show projects > /dev/null && eslint .",
+    "lint:format": "prettier --check .",
+    "lint:workflows": "bun scripts/ci/no-inline-logic.ts",
+    "check:pins": "bun scripts/ci/check-pins.ts",
+    "format": "prettier --write .",
+    "typecheck": "nx run-many -t typecheck && tsc --noEmit -p tsconfig.tools.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:unit:coverage": "vitest run --project unit --coverage",
+    "test:integration": "vitest run --project integration",
+    "validate": "bun run lint && bun run typecheck && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@nx/eslint-plugin": "24.1.0",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "nx": "24.1.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

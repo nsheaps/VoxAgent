@@ -1,0 +1,32 @@
+name: Security
+
+# Secret scanning (gitleaks) and dependency vulnerabilities (OSV-Scanner). Reusable; called from ci.yml.
+# Every job: checkout -> mise -> mise run install -> mise run <task>.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # gitleaks scans the whole history, so a secret that was committed
+          # and then deleted on the branch is still caught.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install mise
+        uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5
+
+      - name: Install dependencies
+        run: mise run install
+
+      - name: mise run security
+        run: mise run security

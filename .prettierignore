@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.nx/
+bun.lock
+CHANGELOG.md
+LICENSE
+**/LICENSE
+# Deliberately broken fixtures for the lint meta-test.
+tools/boundary-fixtures/

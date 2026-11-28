@@ -1,0 +1,130 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Skill",
+      "Agent",
+      "SlashCommand",
+      "WebSearch",
+      "Glob",
+      "Grep",
+      "TodoWrite",
+      "NotebookEdit",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:*.github.com)",
+      "WebFetch(domain:*.githubusercontent.com)",
+      "WebFetch(domain:anthropic.com)",
+      "WebFetch(domain:*.anthropic.com)",
+      "WebFetch(domain:claude.com)",
+      "WebFetch(domain:*.claude.com)",
+      "WebFetch(domain:claude.ai)",
+      "WebFetch(domain:*.claude.ai)",
+      "WebFetch(domain:mise.run)",
+      "WebFetch(domain:*.mise.run)",
+      "WebFetch(domain:npmjs.com)",
+      "WebFetch(domain:*.npmjs.com)",
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Bash(bun:*)",
+      "Bash(bunx:*)",
+      "Bash(npx:*)",
+      "Bash(nx:*)",
+      "Bash(node:*)",
+      "Bash(mise:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(chmod:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(curl:*)",
+      "Bash(which:*)",
+      "Bash(echo:*)",
+      "Bash(printf:*)",
+      "Bash(test:*)",
+      "Bash(diff:*)",
+      "Bash(patch:*)",
+      "Bash(xargs:*)",
+      "Bash(tee:*)",
+      "Bash(readlink:*)",
+      "Bash(playwright:*)",
+      "Bash(man:*)",
+      "Bash(npm:*)",
+      "Bash(touch:*)",
+      "Bash(pwd:*)",
+      "Bash(env:*)",
+      "Bash(true:*)",
+      "Bash(sleep:*)",
+      "Bash(date:*)",
+      "Bash(uname:*)",
+      "Bash(basename:*)",
+      "Bash(dirname:*)",
+      "Bash(realpath:*)",
+      "Bash(stat:*)",
+      "Bash(file:*)",
+      "Bash(tree:*)",
+      "Bash(du:*)",
+      "Bash(tar:*)",
+      "Bash(unzip:*)",
+      "Bash(jq:*)"
+    ],
+    "deny": ["Bash(rm -rf /:*)"],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git reset --hard:*)"
+    ]
+  },
+  "env": {
+    "FORCE_COLOR": "1",
+    "NODE_ENV": "development",
+    "CLAUDE_CODE_PROJECT": "voxagent"
+  },
+  "extraKnownMarketplaces": {
+    "nsheaps-ai-mktpl": {
+      "source": {
+        "source": "github",
+        "repo": "nsheaps/ai-mktpl"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ralph-wiggum@claude-plugins-official": true,
+    "scm-utils@nsheaps-ai-mktpl": true,
+    "git-spice@nsheaps-ai-mktpl": true,
+    "common-sense@nsheaps-ai-mktpl": true,
+    "web-auto-approve@nsheaps-ai-mktpl": true,
+    "dangerous-bypass@nsheaps-ai-mktpl": true,
+    "mise@nsheaps-ai-mktpl": true,
+    "context-bloat-prevention@nsheaps-ai-mktpl": true,
+    "command-help-skill@nsheaps-ai-mktpl": true,
+    "fix-pr@nsheaps-ai-mktpl": true,
+    "github@nsheaps-ai-mktpl": true,
+    "todo-plus-plus@nsheaps-ai-mktpl": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/scripts/session-start.sh",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

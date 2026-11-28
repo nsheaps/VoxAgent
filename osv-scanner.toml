@@ -1,0 +1,4 @@
+# OSV-Scanner configuration (`mise run security`).
+# Every ignore needs a reason and an expiry (`ignoreUntil`), so it is
+# re-reviewed instead of silently living forever. Prefer upgrading or a
+# package.json `overrides` entry over an ignore. None are needed yet.

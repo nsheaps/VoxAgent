@@ -1,0 +1,8 @@
+# gitleaks configuration (`mise run security`).
+# Uses the upstream default rules. Add an allowlist entry only for a reviewed
+# false positive, with a comment saying why; never to hide a real secret
+# (rotate it instead).
+title = "voxagent"
+
+[extend]
+useDefault = true
