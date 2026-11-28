@@ -3,7 +3,7 @@
 - Status: draft
 - Area: `VA-PART` ([feature doc](../product/features/meeting-participation.md), [matrix](../product/feature-matrix.md#part-meeting-participation))
 - Depends on: [voice pipeline spec](voice-pipeline.md), [agent harness and tools spec](agent-harness-and-tools.md), [meeting join and platforms spec](meeting-join-and-platforms.md)
-- Owner questions this spec depends on: Q-9, Q-13 (see [Assumptions](#8-assumptions-on-open-questions))
+- Owner questions this spec depends on: Q-13; answered: Q-9 (see [Assumptions](#8-assumptions-on-open-questions))
 
 What the agent does once it is in the call: modes, chat, the transcript, private operator notes, the whiteboard, screen share, seeing shares, the avatar, recording, memory, several agents in one call, floor control and post-meeting notes.
 
@@ -154,7 +154,7 @@ flowchart TD
 - **AC2** Wake rules follow §4: `forAgent` on input items matches the diagram for every mode in a table-driven test.
 - **AC3** In `silent` mode `speak` returns `denied` with reason `silent_mode`; in `passive` mode `speak` is allowed only within 60 s after the last item that named the agent, otherwise `denied` with reason `passive_mode` (urgent speech included).
 - **AC4** Every mode change is logged with who changed it and announced in meeting chat when the agent has `chat_send` and the platform supports chat ("Switched to passive: I'll speak when named."); the UI shows the mode at all times. From v1 the avatar also shows it (`VA-PART-10`).
-- **AC5** Silent mode still listens and transcribes; the disclosure (`VA-PRIV-01`) says so.
+- **AC5** Silent mode still listens and transcribes; the disclosure (`VA-PRIV-01`), when on for the session, says so.
 
 ### VA-PART-02 Read and send in-call chat (MVP)
 
@@ -236,7 +236,7 @@ sequenceDiagram
 - **AC2** The tile updates within 1 s of a state change.
 - **AC3** Optional subtitles show the agent's current utterance text.
 - **AC4** The camera can be turned off per agent; with it off, state still shows in the UI.
-- **AC5** The avatar includes a visible "AI" label.
+- **AC5** The avatar includes a visible "AI" label while disclosure is on for the session; it is one of the items the disclosure setting turns off (analytics/privacy spec §5.1).
 
 ### VA-PART-12 Recording (v1)
 
@@ -277,10 +277,10 @@ sequenceDiagram
 
 ## 8. Assumptions on open questions
 
-| Q    | Assumption in this spec                                                                               |
-| :--- | :---------------------------------------------------------------------------------------------------- |
-| Q-9  | The disclosure is on by default and mentions silent listening and recording (analytics/privacy spec). |
-| Q-13 | Boards and the board view are served by VoxAgent's own service, not a hosted project service.         |
+| Q    | Assumption in this spec                                                                                                                                                                         |
+| :--- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q-9  | Answered 2026-11-28: the disclosure is on by default, mentions silent listening and recording, and an operator can turn it off (analytics/privacy spec §5.1); the recording announcement stays. |
+| Q-13 | Boards and the board view are served by VoxAgent's own service, not a hosted project service.                                                                                                   |
 
 ## 9. Later and non-goals (not specified)
 
