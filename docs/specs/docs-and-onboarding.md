@@ -228,7 +228,7 @@ Wizard progress (`SetupState`) is service state, not a setting; it is reset by "
 
 - **AC1** There is one guide per MVP target: macOS, Linux, container, Docker Compose (Kubernetes in v1 with `VA-DEPLOY-03`).
 - **AC2** Each guide has the sections: Requirements, Install, First start, Configuration, Upgrade, Backup, Uninstall. In the MVP, Backup describes stopping the service and copying the config and data directories (deployment spec §3.1); `voxagentd backup` replaces it in v1 (`VA-DEPLOY-14`).
-- **AC3** The macOS and Linux guides say when the service starts: at login on macOS (per-user LaunchAgent), at login on Linux with an optional `voxagentd enable-boot` for boot (Q-15).
+- **AC3** The macOS and Linux guides say when the service starts: at login on macOS (agent mode, by the app or `brew services start voxagent`), with the opt-in daemon mode at boot from v1 and what it lacks (deployment spec §3.4, `VA-DEPLOY-19.AC10`); at login on Linux with an optional `voxagentd enable-boot` for boot (Q-15).
 - **AC4** Install, upgrade and uninstall steps are tagged examples and run in CI on their target (container and Compose in Linux jobs, macOS on a macOS runner); an untagged install, upgrade or uninstall block fails a lint check.
 - **AC5** The configuration section's table of settings and `VOXAGENT_<SECTION>_<KEY>` variables is generated from the settings schema; secret settings are marked.
 - **AC6** The Linux guide sends headless servers to the container guide (`VA-DEPLOY-05.AC4`); exposing the web UI beyond localhost links to a reverse-proxy example with TLS (`VA-DEPLOY-08.AC3`).
@@ -309,7 +309,7 @@ The v1 additions to MVP requirements are the Kubernetes deployment guide (`VA-DO
 | :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Q-6  | Answered: Claude Code first; OpenCode, Codex and Hermes are also MVP, so all four get MVP quickstarts, plus the generic MCP or HTTP client.                      |
 | Q-10 | The wizard's analytics step shows that events stay local until a destination is set.                                                                             |
-| Q-15 | Deployment guides describe login start on macOS and login start (optional boot with lingering) on Linux.                                                         |
+| Q-15 | Answered. Deployment guides describe login start on macOS (daemon mode at boot from v1) and login start (optional boot with lingering) on Linux.                 |
 | Q-31 | Real-platform walk-throughs of the quickstarts use the owner's or a tester's own accounts until project test accounts exist.                                     |
 | Q-34 | The service does not bundle the docs; help links go to `docs.baseUrl`, which an air-gapped operator can point at their own mirror of the built site.             |
 | Q-35 | The privacy page's consent section and the platform terms page are written by the project from primary sources, marked "not legal advice", with no legal review. |

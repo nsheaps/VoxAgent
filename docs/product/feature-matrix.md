@@ -135,7 +135,7 @@ Targets are the product team's default. Items that need the owner are listed in 
 | VA-DEPLOY-01 | Single container image (headless, always-on)                                                                                                     | beta (AWS cloud box VM)                             | shipped (Lite)                           | MVP      | diff      | Owner constraint; replaces a vendor-specific cloud VM.                                        | [VC §2.12][vc-deploy], [VX §8][vx-deploy] |
 | VA-DEPLOY-02 | Docker Compose deployment                                                                                                                        | none                                                | shipped                                  | MVP      | diff      | Owner constraint.                                                                             | [VX §8][vx-deploy]                        |
 | VA-DEPLOY-03 | Kubernetes deployment (an isolated workload per meeting session)                                                                                 | none                                                | beta (Helm)                              | v1       | diff      | Owner constraint; scales sessions.                                                            | [VX §8][vx-deploy]                        |
-| VA-DEPLOY-04 | Native macOS app: background service that starts at login and owns sessions                                                                      | beta (Electron app, not a service)                  | none                                     | MVP      | diff      | Owner constraint; sessions survive closing the UI.                                            | [VC §2.12][vc-deploy]                     |
+| VA-DEPLOY-04 | Native macOS app: background service that starts at login (LaunchAgent, app or Homebrew service) and owns sessions                               | beta (Electron app, not a service)                  | none                                     | MVP      | diff      | Owner constraint; sessions survive closing the UI.                                            | [VC §2.12][vc-deploy]                     |
 | VA-DEPLOY-05 | Native Linux app: background service that starts at login, or at boot with lingering                                                             | unclear (claimed, unverified)                       | none                                     | MVP      | diff      | Owner constraint.                                                                             | [VC §0][vc-id]                            |
 | VA-DEPLOY-06 | Tray icon that talks to the service and opens the UI                                                                                             | none                                                | none                                     | MVP      | diff      | Owner constraint.                                                                             | [CLAUDE.md](../../CLAUDE.md)              |
 | VA-DEPLOY-07 | Thin UI: closing it never disturbs sessions                                                                                                      | none                                                | none                                     | MVP      | diff      | Owner constraint.                                                                             | [CLAUDE.md](../../CLAUDE.md)              |
@@ -150,6 +150,7 @@ Targets are the product team's default. Items that need the owner are listed in 
 | VA-DEPLOY-16 | No VoxAgent-run backend required for any feature                                                                                                 | none (sign-in, rooms, whiteboard on vendor backend) | shipped (self-host)                      | MVP      | diff      | Upstream's closed hosted backend is a recorded gap.                                           | [VC §2.12][vc-deploy]                     |
 | VA-DEPLOY-17 | Windows app                                                                                                                                      | unclear (claimed)                                   | none                                     | non-goal | non-goal  | Not in the owner's targets (macOS, Linux); containers cover Windows hosts. Revisit on demand. | [VC §0][vc-id]                            |
 | VA-DEPLOY-18 | Hosted SaaS, paid tiers or billing run by the project                                                                                            | none (free; hosted backend free)                    | shipped (hosted cloud, per-hour pricing) | non-goal | non-goal  | VoxAgent is free, open source and self-hosted.                                                | [VC §2.13][vc-price], [VX §7][vx-auth]    |
+| VA-DEPLOY-19 | macOS daemon mode: the service starts at boot as a LaunchDaemon and keeps sessions across logout                                                 | none                                                | none                                     | v1       | diff      | Owner preference (Q-15); opt-in until Q-61, after spike S6.                                   | [CLAUDE.md](../../CLAUDE.md)              |
 
 ### OBS: analytics and metrics
 
@@ -242,10 +243,10 @@ flowchart TB
 | Target   | Count   |
 | :------- | :------ |
 | MVP      | 65      |
-| v1       | 45      |
+| v1       | 46      |
 | later    | 17      |
 | non-goal | 5       |
-| **All**  | **132** |
+| **All**  | **133** |
 
 ## Open product questions
 
