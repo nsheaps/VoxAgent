@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nrwl/nx/master/packages/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "sharedGlobals": [
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/bun.lock",
+      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/tsconfig.json",
+      "{workspaceRoot}/vitest.config.ts",
+      "{workspaceRoot}/eslint.config.js",
+      "{workspaceRoot}/nx.json"
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "dependsOn": ["^build"],
+      "cache": true,
+      "inputs": ["default", "^default", "sharedGlobals"]
+    },
+    "test": { "cache": true },
+    "typecheck": { "cache": true, "inputs": ["default", "^default", "sharedGlobals"] }
+  },
+  "defaultBase": "main"
+}

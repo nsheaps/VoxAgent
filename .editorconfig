@@ -1,0 +1,30 @@
+# http://editorconfig.org
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.json]
+insert_final_newline = ignore
+
+[Makefile]
+indent_style = tab
+
+# Shell scripts — shfmt reads these properties
+[*.sh]
+switch_case_indent = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+# vCard fixtures are byte-exact exports from other apps (CRLF, windows-1252).
+[packages/vcard/fixtures/*.vcf]
+end_of_line = unset
+charset = unset
+trim_trailing_whitespace = false
+insert_final_newline = unset

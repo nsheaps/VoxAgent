@@ -23,18 +23,65 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes, …) join and tak
 - Interchangeable agent harness; TTS/STT via machine tools, local models (e.g. Handy-style), or remote providers.
 - Usage analytics visible to the user; Prometheus metrics for ops.
 
-## Toolchain (planned; mirrors nsheaps/cept, qontacts, time-tracker)
+## Toolchain (mirrors nsheaps/cept, qontacts, time-tracker)
 
-mise (exact pins) · Bun · Nx · TypeScript strict (no `any`, no `@ts-ignore`) · Vitest · ESLint flat config · Prettier · release-it with Conventional Commits. CI runs `mise run <task>`; workflow YAML holds no logic. Details land in `docs/decisions/` as they are decided.
+- **mise** pins every tool exactly (`mise.toml`): Bun, Node.js, jq, actionlint, shellcheck, gitleaks, osv-scanner. `mise run check:pins` fails on a floating tool version or any `package.json` dependency that is not an exact version (`workspace:*` links are allowed).
+- **Bun** is the runtime and package manager (workspaces `apps/*`, `packages/*`); `bun.lock` is committed and CI installs with `--frozen-lockfile`. `bunfig.toml` sets `exact = true`.
+- **Nx** runs per-package targets (`build`, `typecheck`). Lint, format and tests run once from the root (`eslint .`, `prettier --check .`, `vitest`).
+- **TypeScript strict** everywhere (also `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`): no `any`, no `@ts-ignore`/`@ts-expect-error`/`@ts-nocheck` (ESLint errors). **Pinned to 6.0.x, not 7.x:** typescript-eslint 8.x peers on `typescript <6.1.0`; bump both together (Renovate rule in `renovate.json`).
+- **Vitest** with `unit` (`*.test.ts`) and `integration` (`*.integration.test.ts`) projects. **ESLint** flat config (`tools/lint/eslint-config.js`, with `@nx/enforce-module-boundaries`) + **Prettier**.
+- release-it with Conventional Commits is planned (later PR).
+
+## Key commands
+
+```bash
+mise install                 # tools
+bun install                  # dependencies
+mise run check               # full gate: lint, typecheck, test, build, security (what CI runs)
+mise run lint                # eslint, prettier --check, workflow rules, pins, actionlint, shellcheck
+mise run typecheck           # nx run-many -t typecheck + tooling tsconfig
+mise run test                # vitest: unit + integration
+mise run test:unit           # unit project with coverage
+mise run test:integration    # integration project
+mise run build               # nx run-many -t build
+mise run check:pins          # exact pins for mise tools and package.json dependencies
+mise run security            # gitleaks (history + tree) and osv-scanner (bun.lock); needs network for api.osv.dev
+mise run format              # prettier --write .
+mise exec -- bun run test:unit packages/protocol   # a subset while doing TDD
+```
+
+Without mise (see Claude Code web notes) run the same scripts through bun: `bun run lint`, `bun run typecheck`, `bun run test`, `bun run build`, `bun run check:pins`.
+
+## Packages
+
+Each workspace has `nx.tags` in its `package.json`, a reference page at `docs/reference/<workspace dir>.md`, and exact-pinned dependencies. All code is GPL-3.0-only (the repository licence).
+
+| Package              | Path                 | Tags                            | Purpose                                              |
+| :------------------- | :------------------- | :------------------------------ | :--------------------------------------------------- |
+| `@voxagent/protocol` | `packages/protocol/` | `scope:shared`, `platform:none` | Placeholder wire-protocol package (version helpers). |
+
+## CI
+
+- `ci.yml` calls reusable `_lint`, `_typecheck`, `_test-unit`, `_test-integration`, `_build` and `_security`; `pr-title.yml` checks the Conventional Commit title.
+- Every `run:` step is ONE command, `mise run <task>`; `scripts/ci/no-inline-logic.ts` (part of `lint`) fails a step with `&&`, `;` or several lines. Put logic in a mise task or `scripts/ci/*.ts` with a test beside it.
+- Never add `[skip ci]` to a commit by hand.
+
+## Claude Code web notes
+
+- Containers are ephemeral: commit and push work to the PR branch often.
+- The SessionStart hook (`.claude/settings.json` -> `.claude/scripts/session-start.sh`) installs mise if missing, runs `mise install` and `bun install --frozen-lockfile`.
+- GitHub-release-backed tools (mise's own binary, actionlint, shellcheck, gitleaks, osv-scanner) may be blocked by the agent proxy (HTTP 403 on github.com releases); Bun and Node come from their own CDNs. Then run the wrapped scripts through Bun directly; `actionlint`, `shellcheck` and the security scans are covered by CI.
+- `~/.bun/bin` may hold an older Bun ahead of mise's on `PATH`; prefer `mise run ...` or `mise exec -- ...` so the pinned Bun is used.
+- `prettier --write .` rewrites the whole tree; when several agents work in parallel, format only your own paths (`bunx prettier --write <path>`).
 
 ## Repo layout
 
-| Path | Purpose |
-| :-- | :-- |
-| `.claude/agents/` | Subagent definitions (role + model) |
-| `.claude/rules/` | Short always-on constraints |
-| `.claude/memory/` | Durable project memory |
-| `docs/decisions/` | Decision records + open-questions ledger |
-| `docs/process/` | How we work (workflow, model matrix) |
-| `docs/research/` | Research outputs |
-| `docs/product/`, `docs/specs/`, `docs/architecture/` | Created as each phase starts |
+| Path                                                 | Purpose                                  |
+| :--------------------------------------------------- | :--------------------------------------- |
+| `.claude/agents/`                                    | Subagent definitions (role + model)      |
+| `.claude/rules/`                                     | Short always-on constraints              |
+| `.claude/memory/`                                    | Durable project memory                   |
+| `docs/decisions/`                                    | Decision records + open-questions ledger |
+| `docs/process/`                                      | How we work (workflow, model matrix)     |
+| `docs/research/`                                     | Research outputs                         |
+| `docs/product/`, `docs/specs/`, `docs/architecture/` | Created as each phase starts             |

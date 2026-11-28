@@ -5,6 +5,6 @@ Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | 
 - Template: [template.md](template.md)
 - Owner questions: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md)
 
-| ID | Title | Type | Status |
-| :-- | :-- | :-- | :-- |
+| ID                                        | Title                     | Type         | Status   |
+| :---------------------------------------- | :------------------------ | :----------- | :------- |
 | [0001](0001-ai-structure-bootstrapped.md) | AI structure bootstrapped | notification | proposed |

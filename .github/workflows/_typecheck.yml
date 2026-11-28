@@ -1,0 +1,29 @@
+name: Typecheck
+
+# TypeScript strict typecheck of every workspace and the tooling. Reusable; called from ci.yml.
+# Every job: checkout -> mise -> mise run install -> mise run <task>.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install mise
+        uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5
+
+      - name: Install dependencies
+        run: mise run install
+
+      - name: mise run typecheck
+        run: mise run typecheck

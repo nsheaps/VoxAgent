@@ -1,0 +1,77 @@
+# Tool versions are pinned exactly: floating pins ("latest", "1") cause
+# cascade breaks across the org. `mise run check:pins` enforces it. Renovate bumps these.
+[tools]
+bun = "1.4.5"
+node = "26.13.1"
+jq = "1.8.2"
+actionlint = "1.7.12"
+# actionlint runs shellcheck on workflow `run:` blocks only when it is on PATH;
+# pin it so local lint matches CI.
+shellcheck = "0.11.0"
+gitleaks = "8.30.1"
+osv-scanner = "2.7.0"
+
+[env]
+# Nx daemon adds nothing in CI and leaves stray processes in agent sandboxes.
+NX_DAEMON = "false"
+NX_NO_CLOUD = "true"
+
+# Tasks are thin wrappers around `bun run ...` so CI and local runs execute the
+# same commands. CI calls `mise run <task>`; nothing in .github/workflows
+# should contain build logic of its own.
+
+[tasks.install]
+description = "Install workspace dependencies from the lockfile"
+run = "bun install --frozen-lockfile"
+
+[tasks.lint]
+description = "ESLint (module boundaries, no any, no ts-ignore), Prettier, workflow rules, tool and dependency pins, actionlint, shellcheck"
+run = ["bun run lint", "actionlint", "shellcheck .claude/scripts/*.sh"]
+
+[tasks."lint:format"]
+description = "prettier --check ."
+run = "bun run lint:format"
+
+[tasks."lint:workflows"]
+description = "No multi-command `run:` steps in .github/workflows (scripts/ci/no-inline-logic.ts), then actionlint"
+run = ["bun run lint:workflows", "actionlint"]
+
+[tasks.typecheck]
+description = "TypeScript strict typecheck of every workspace and the tooling"
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Unit and integration tests (Vitest)"
+run = "bun run test"
+
+[tasks."test:unit"]
+description = "Unit tests only, with coverage"
+run = "bun run test:unit:coverage"
+
+[tasks."test:integration"]
+description = "Integration tests only"
+run = "bun run test:integration"
+
+[tasks.build]
+description = "Build every workspace package (Nx)"
+run = "bun run build"
+
+[tasks."check:pins"]
+description = "Every mise tool and every package.json dependency is pinned to an exact version"
+run = "bun run check:pins"
+
+[tasks.security]
+description = "Secret scan (gitleaks: history and working tree) and dependency vulnerabilities (OSV-Scanner)"
+run = [
+  "gitleaks git --config .gitleaks.toml --no-banner --redact --log-opts=HEAD .",
+  "gitleaks dir --config .gitleaks.toml --no-banner --redact .",
+  "osv-scanner scan source --config osv-scanner.toml --lockfile bun.lock",
+]
+
+[tasks.format]
+description = "prettier --write ."
+run = "bun run format"
+
+[tasks.check]
+description = "Full local quality gate: the jobs CI runs"
+depends = ["lint", "typecheck", "test", "build", "security"]

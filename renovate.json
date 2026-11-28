@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>nsheaps/renovate-config"],
+  "packageRules": [
+    {
+      "description": "typescript-eslint 8.x peers on typescript <6.1.0 (TypeScript 7 ships no JS compiler API); bump together with typescript-eslint support.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: Build
+
+# Builds every workspace package (Nx). Reusable; called from ci.yml.
+# Every job: checkout -> mise -> mise run install -> mise run <task>.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install mise
+        uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5
+
+      - name: Install dependencies
+        run: mise run install
+
+      - name: mise run build
+        run: mise run build

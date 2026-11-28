@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Bun (binary lockfile from older Bun versions; we commit text bun.lock)
+bun.lockb
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Nx
+.nx/
+
+# Logs
+*.log
+
+# Claude Code scratch (disposable working files)
+.claude/tmp/
+.claude/settings.local.json
+.claude/worktrees/
+.vitest/
