@@ -12,7 +12,7 @@ Where VoxAgent runs and how it is operated: the service (`voxagentd`) and its pr
 
 In scope: process model, configuration and data layout, packaging per target, lifecycle (start, stop, crash, sleep), UI/service compatibility, health and self-test contracts, update, backup, restore and upgrade, egress guarantees.
 
-Out of scope: the API itself (agent harness spec), sessions (meeting join spec), metrics and analytics content (analytics/privacy spec). The choice of desktop shell and runtime is in decisions 0003 to 0005; this spec states only the behaviour they must deliver.
+Out of scope: the API itself (agent harness spec), sessions (meeting join spec), metrics and analytics content (analytics/privacy spec). The choice of desktop shell and runtime is in decisions 0003 to 0005 (the shell is Tauri 2, the owner-approved direction from Q-16); this spec states only the behaviour they must deliver.
 
 ## 2. Architecture
 
@@ -261,14 +261,14 @@ The self-test uses only synthetic audio shipped with VoxAgent, never recorded me
 
 ## 9. Assumptions on open questions
 
-| Q    | Assumption in this spec                                                                                                 |
-| :--- | :---------------------------------------------------------------------------------------------------------------------- |
-| Q-5  | MVP includes the native service, tray and thin UI on macOS and Linux, plus the container and Compose; Kubernetes is v1. |
-| Q-13 | VoxAgent ships its own service and web UI.                                                                              |
-| Q-15 | macOS starts the service at login (per-user LaunchAgent); Linux at login, or at boot with lingering enabled.            |
-| Q-16 | The desktop shell may contain a small Rust layer (Tauri, decision 0003); nothing in this spec depends on it.            |
-| Q-17 | Meeting audio only; the native app does not capture the laptop microphone.                                              |
-| Q-21 | Windows is out of scope.                                                                                                |
+| Q    | Assumption in this spec                                                                                                                           |
+| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Q-5  | MVP includes the native service, tray and thin UI on macOS and Linux, plus the container and Compose; Kubernetes is v1.                           |
+| Q-13 | VoxAgent ships its own service and web UI.                                                                                                        |
+| Q-15 | macOS starts the service at login (per-user LaunchAgent); Linux at login, or at boot with lingering enabled.                                      |
+| Q-16 | Answered 2026-11-28: the tray and desktop window are a Tauri 2 app with a small Rust layer (decision 0003); nothing in this spec depends on Rust. |
+| Q-17 | Meeting audio only; the native app does not capture the laptop microphone.                                                                        |
+| Q-21 | Windows is out of scope.                                                                                                                          |
 
 ## 10. Traceability
 

@@ -2,7 +2,7 @@
 
 Where VoxAgent runs and how people operate it: a native app on macOS and Linux built around a background service, a tray icon and a thin UI, and headless deployments as a container, with Docker Compose or on Kubernetes. IDs `VA-DEPLOY-*` from the [feature matrix](../feature-matrix.md#deploy-deployment-and-service).
 
-These are owner constraints ([CLAUDE.md](../../../CLAUDE.md)). For comparison: Vibeconferencing is an Electron desktop app (macOS confirmed, Linux and Windows claimed but unverified) with an AWS "cloud box" VM for always-on use, and depends on a closed vendor-hosted backend for sign-in, rooms and the whiteboard ([VC §0][vc-id], [VC §2.12][vc-deploy]). Vexa ships Docker Compose, a single-container "Lite" and a beta Helm chart, but no native app ([VX §8][vx-deploy]). Which desktop shell and packaging VoxAgent uses is decided in decision records after the stack-options research, not here.
+These are owner constraints ([CLAUDE.md](../../../CLAUDE.md)). For comparison: Vibeconferencing is an Electron desktop app (macOS confirmed, Linux and Windows claimed but unverified) with an AWS "cloud box" VM for always-on use, and depends on a closed vendor-hosted backend for sign-in, rooms and the whiteboard ([VC §0][vc-id], [VC §2.12][vc-deploy]). Vexa ships Docker Compose, a single-container "Lite" and a beta Helm chart, but no native app ([VX §8][vx-deploy]). The desktop shell is Tauri 2 ([decision 0003](../../decisions/0003-service-and-desktop-shell.md), owner-approved direction from Q-16); packaging is decided in decision records, not here.
 
 Terms used below:
 
