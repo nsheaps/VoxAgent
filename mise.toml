@@ -33,7 +33,7 @@ description = "prettier --check ."
 run = "bun run lint:format"
 
 [tasks."lint:workflows"]
-description = "No multi-command `run:` steps in .github/workflows (scripts/ci/no-inline-logic.ts), then actionlint"
+description = "No multi-command `run:` steps (scripts/ci/no-inline-logic.ts), no fake-green steps (scripts/ci/no-fake-green.ts), then actionlint"
 run = ["bun run lint:workflows", "actionlint"]
 
 [tasks.typecheck]
