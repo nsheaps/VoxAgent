@@ -26,4 +26,6 @@ The "specs" phase of the [workflow](../process/workflow.md). Each spec turns one
 | [analytics-metrics-privacy.md](analytics-metrics-privacy.md)   | Analytics, metrics and privacy | `VA-OBS`, `VA-PRIV` | draft  |
 | [docs-and-onboarding.md](docs-and-onboarding.md)               | Docs and onboarding            | `VA-DOCS`           | draft  |
 
+The next phase, [architecture](../architecture/README.md), shows how these specs fit together as processes, runtime flows and deployments.
+
 Status values: `draft` (merged, may change freely before code), `accepted` (code depends on it; changes need a decision record), `superseded`.
