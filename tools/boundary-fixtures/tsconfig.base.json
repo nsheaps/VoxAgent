@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@voxagent/protocol": ["./packages/protocol/src/index.ts"],
+      "@voxagent/core": ["./packages/core/src/index.ts"],
+      "@voxagent/platform": ["./packages/platform/src/index.ts"],
+      "@voxagent/web": ["./apps/web/src/index.ts"],
+      "@voxagent/server": ["./apps/server/src/index.ts"]
+    }
+  }
+}
