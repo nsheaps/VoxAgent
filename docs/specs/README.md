@@ -16,14 +16,13 @@ The "specs" phase of the [workflow](../process/workflow.md). Each spec turns one
 
 ## Index
 
-| Spec                                                           | Area                       | IDs         | Status |
-| :------------------------------------------------------------- | :------------------------- | :---------- | :----- |
-| [voice-pipeline.md](voice-pipeline.md)                         | Voice pipeline             | `VA-VOICE`  | draft  |
-| [agent-harness-and-tools.md](agent-harness-and-tools.md)       | Agent harness and tools    | `VA-AGENT`  | draft  |
-| [meeting-join-and-platforms.md](meeting-join-and-platforms.md) | Meeting join and platforms | `VA-JOIN`   | draft  |
-| [meeting-participation.md](meeting-participation.md)           | Meeting participation      | `VA-PART`   | draft  |
-| [deployment-and-service.md](deployment-and-service.md)         | Deployment and service     | `VA-DEPLOY` | draft  |
-
-<!-- TODO: add the analytics/privacy spec as their PRs merge. -->
+| Spec                                                           | Area                           | IDs                 | Status |
+| :------------------------------------------------------------- | :----------------------------- | :------------------ | :----- |
+| [voice-pipeline.md](voice-pipeline.md)                         | Voice pipeline                 | `VA-VOICE`          | draft  |
+| [agent-harness-and-tools.md](agent-harness-and-tools.md)       | Agent harness and tools        | `VA-AGENT`          | draft  |
+| [meeting-join-and-platforms.md](meeting-join-and-platforms.md) | Meeting join and platforms     | `VA-JOIN`           | draft  |
+| [meeting-participation.md](meeting-participation.md)           | Meeting participation          | `VA-PART`           | draft  |
+| [deployment-and-service.md](deployment-and-service.md)         | Deployment and service         | `VA-DEPLOY`         | draft  |
+| [analytics-metrics-privacy.md](analytics-metrics-privacy.md)   | Analytics, metrics and privacy | `VA-OBS`, `VA-PRIV` | draft  |
 
 Status values: `draft` (merged, may change freely before code), `accepted` (code depends on it; changes need a decision record), `superseded`.
