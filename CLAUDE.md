@@ -8,7 +8,7 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes, …) join and tak
 
 - **Everything is AI-driven and spec-driven.** No code without an approved-in-repo spec. Specs live in `docs/specs/`.
 - **Many small atomic PRs, merged to `main` fast** (no human review required; CI is the gate). Never leave a branch open longer than needed; stale parallel streams are the failure mode. See [.claude/rules/pull-requests.md](.claude/rules/pull-requests.md).
-- **Decision records** for every non-trivial choice: `docs/decisions/`. Questions for the owner go in [docs/decisions/OPEN-QUESTIONS.md](docs/decisions/OPEN-QUESTIONS.md); every message before stopping lists unanswered ones.
+- **Decision records** for every non-trivial choice: `docs/decisions/`. Questions for the owner get one file each in `docs/decisions/questions/`, listed in the index [docs/decisions/OPEN-QUESTIONS.md](docs/decisions/OPEN-QUESTIONS.md); every message before stopping lists unanswered ones.
 - **Memory** is committed in `.claude/memory/` (index: `.claude/memory/MEMORY.md`). Read it at session start; update it when you learn something durable.
 - **Tasks map to GitHub issues.** Every task has an issue; PRs reference them (`Closes #N`).
 - **Subagents first, right model per job.** See [docs/process/model-matrix.md](docs/process/model-matrix.md). Parallelize independent work; use `Explore` and `Plan` agents often.
@@ -90,12 +90,13 @@ Each workspace has `nx.tags` in its `package.json`, a reference page at `docs/re
 
 ## Repo layout
 
-| Path                                                 | Purpose                                  |
-| :--------------------------------------------------- | :--------------------------------------- |
-| `.claude/agents/`                                    | Subagent definitions (role + model)      |
-| `.claude/rules/`                                     | Short always-on constraints              |
-| `.claude/memory/`                                    | Durable project memory                   |
-| `docs/decisions/`                                    | Decision records + open-questions ledger |
-| `docs/process/`                                      | How we work (workflow, model matrix)     |
-| `docs/research/`                                     | Research outputs                         |
-| `docs/product/`, `docs/specs/`, `docs/architecture/` | Created as each phase starts             |
+| Path                                                 | Purpose                                 |
+| :--------------------------------------------------- | :-------------------------------------- |
+| `.claude/agents/`                                    | Subagent definitions (role + model)     |
+| `.claude/rules/`                                     | Short always-on constraints             |
+| `.claude/memory/`                                    | Durable project memory                  |
+| `docs/decisions/`                                    | Decision records + open-questions index |
+| `docs/decisions/questions/`                          | One file per owner question             |
+| `docs/process/`                                      | How we work (workflow, model matrix)    |
+| `docs/research/`                                     | Research outputs                        |
+| `docs/product/`, `docs/specs/`, `docs/architecture/` | Created as each phase starts            |
