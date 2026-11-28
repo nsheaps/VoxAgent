@@ -4,7 +4,7 @@
 - Type: decision
 - Date: 2026-11-28
 - Owner review requested: yes (non-blocking)
-- Owner answer: Q-16, 2026-11-28 (see [Owner answers](#owner-answers))
+- Owner answer: [Q-16](questions/Q-16-tauri-or-electrobun.md), 2026-11-28 (see [Owner answers](#owner-answers))
 
 ## Context
 
@@ -16,7 +16,7 @@ Run `voxagentd` as its own OS-registered service (macOS LaunchAgent via SMAppSer
 
 ## Owner answers
 
-- **Q-16, 2026-11-28** ([open questions](OPEN-QUESTIONS.md)), verbatim: "Q16 yes tauri + rust is okay to use". <!-- TODO: link docs/decisions/questions/Q-16-tauri-or-electrobun.md once #59 merges. -->
+- **[Q-16](questions/Q-16-tauri-or-electrobun.md), 2026-11-28** ([index row](OPEN-QUESTIONS.md)), verbatim: "Q16 yes tauri + rust is okay to use".
 - Reading: a Rust layer in the desktop shell is acceptable and Tauri 2 is the approved desktop shell (tray and thin UI). Everything else stays TypeScript.
 - Effect on status: the owner has approved the direction, but this record stays `proposed` until S2 and S3 pass. If S3 fails, the Linux tray falls back to the launcher entry (`VA-DEPLOY-05.AC3`) before the runner-up is reconsidered; Electrobun returns only if Tauri 2 itself fails a spike. The answer does not accept decisions 0004 to 0008.
 
