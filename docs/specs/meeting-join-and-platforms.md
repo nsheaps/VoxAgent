@@ -277,7 +277,7 @@ stateDiagram-v2
   failed --> [*]
 ```
 
-On entering `active` the session emits `admitted`, which triggers the AI disclosure (`VA-PRIV-01`) before the agent's first utterance. For v1 platforms: a Discord stage channel or a Telegram group call where the agent may not speak yet maps to `waiting_for_admission` (request to speak pending); an outgoing call that is ringing maps to `joining`.
+On entering `active` the session emits `admitted`, which triggers the AI disclosure (`VA-PRIV-01`) before the agent's first utterance when disclosure is on for the session (on by default; [analytics/privacy spec §5.1](analytics-metrics-privacy.md#51-ai-disclosure-setting-va-priv-01-q-9)). For v1 platforms: a Discord stage channel or a Telegram group call where the agent may not speak yet maps to `waiting_for_admission` (request to speak pending); an outgoing call that is ringing maps to `joining`.
 
 ## 6. Settings
 
@@ -344,6 +344,7 @@ On entering `active` the session emits `admitted`, which triggers the AI disclos
 Every spec's end-to-end tests run against `test`, a platform served by the test suite on localhost:
 
 - A small web meeting room using WebRTC between local peers, with join, lobby (host admit/deny), participants, chat, captions (from scripted text), speaker signals, screen share and removal.
+- A configurable platform-applied participant label (like Teams' "Unverified"), so tests can check VoxAgent never hides one (`VA-PRIV-01.AC12`).
 - Scripted humans: pre-recorded audio clips and chat messages on a timeline, plus fault injection (drop network, change the page so a selector disappears, end the meeting).
 - It runs headless in CI, has no external dependencies and makes no network calls outside localhost.
 - The `test` adapter implements the full `PlatformAdapter` contract, so the same session code runs against it and against real platforms.
@@ -445,8 +446,8 @@ A direct conversation is a session with one human and the agent, started in a pl
 - **AC1** A session is `kind: 'direct'` when it starts from a 1:1 Slack DM huddle or from a Discord summon by a human who is the only human in the channel; every other session is `kind: 'meeting'`.
 - **AC2** Inbound starts (a DM huddle ring, a summon) need `join.inbound.enabled` for that agent and platform and a caller on the agent's allowlist (`VA-PRIV-07`); others are ignored (Slack) or answered with an ephemeral refusal (Discord), and logged with a hashed caller id only.
 - **AC3** A direct conversation starts in `join.direct.initialMode` (default `active`: every human turn is for the agent) instead of the agent's `defaultMode` (`VA-PART-01`); everything else in the participation spec applies unchanged.
-- **AC4** The AI disclosure (`VA-PRIV-01`) is given on admission as in a meeting; turning it off follows the same per-agent switch and warning (Q-9). There is no separate direct-conversation switch.
-- **AC5** When a second human joins, the session becomes `kind: 'meeting'` (logged and shown in the UI), the mode changes to the agent's `defaultMode`, and the newcomer gets the disclosure in chat and by voice, whatever `repeatForLateJoiners` says. It does not switch back.
+- **AC4** The AI disclosure (`VA-PRIV-01`) is given on admission as in a meeting; turning it off follows the same setting and confirmation (Q-9, [analytics/privacy spec §5.1](analytics-metrics-privacy.md#51-ai-disclosure-setting-va-priv-01-q-9)). There is no separate direct-conversation switch.
+- **AC5** When a second human joins, the session becomes `kind: 'meeting'` (logged and shown in the UI), the mode changes to the agent's `defaultMode`, and, when disclosure is on for the session, the newcomer gets the disclosure in chat and by voice, whatever `repeatForLateJoiners` says. It does not switch back.
 - **AC6** When the one human leaves, the session leaves after `join.direct.aloneTimeoutSec` with `alone_timeout`.
 - **AC7** CI covers AC1 to AC6 with a single scripted human on the `workspace-huddle` and `voice-channel` profiles, including the second-human switch and an unlisted caller.
 

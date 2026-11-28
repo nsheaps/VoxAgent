@@ -85,7 +85,7 @@ Three kinds of data are kept apart throughout:
 ### VA-PRIV-01 AI disclosure on join
 
 - **What:** When admitted, the agent tells the meeting it is an AI agent, who it acts for, and whether it transcribes or records; the text is configurable.
-- **Why:** No consent or disclosure flow exists in either reference product ([VC §2.10][vc-safety]). Whether a user may turn it off is owner question Q-9.
+- **Why:** No consent or disclosure flow exists in either reference product ([VC §2.10][vc-safety]). On by default; the operator can turn it off (owner answer to Q-9, 2026-11-28), with a confirmation and an audit entry ([spec §5.1](../../specs/analytics-metrics-privacy.md#51-ai-disclosure-setting-va-priv-01-q-9)).
 - **User story:** As a participant, I know an AI is listening and on whose behalf.
 - **Acceptance sketch:** Spoken and posted to chat by default; also on the avatar when there is one; repeated for late joiners where the platform shows joins.
 - **Edge cases:** Silent mode (chat only). Platforms without chat.
