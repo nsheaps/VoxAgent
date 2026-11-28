@@ -17,3 +17,4 @@ Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | 
 | [0009](0009-harness-attachment-modes.md)    | Harness attachment modes           | decision     | proposed |
 | [0010](0010-platform-adapter-packs.md)      | Platform adapter packs             | decision     | proposed |
 | [0011](0011-kubernetes-session-pods.md)     | Kubernetes session pods            | decision     | proposed |
+| [0012](0012-encryption-key-management.md)   | Encryption at rest: key management | decision     | proposed |
