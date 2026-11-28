@@ -9,21 +9,19 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes and any MCP or HTT
 | Document                               | Purpose                                                                                                                                        |
 | :------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
 | [feature-matrix.md](feature-matrix.md) | Every feature with a stable ID (`VA-<AREA>-<nn>`), its status in the two reference products, and VoxAgent's target (MVP, v1, later, non-goal). |
-| `features/<area>.md`                   | One page per area describing each feature: what, why, user story, acceptance sketch, edge cases, privacy. Each area lands in its own PR.       |
+| `features/<area>.md`                   | One page per area describing each feature: what, why, user story, acceptance sketch, edge cases, privacy.                                      |
 
 Areas and their ID prefixes:
 
-| Area                                                                             | ID prefix           | Feature doc                              |
-| :------------------------------------------------------------------------------- | :------------------ | :--------------------------------------- |
-| Meeting join and platforms                                                       | `VA-JOIN`           | `features/meeting-join-and-platforms.md` |
-| Voice pipeline (STT, TTS, VAD, turn-taking, interruptions)                       | `VA-VOICE`          | `features/voice-pipeline.md`             |
-| Agent harness and tools (incl. MCP, permissions)                                 | `VA-AGENT`          | `features/agent-harness-and-tools.md`    |
-| Meeting participation (modes, chat, whiteboard, screen, memory)                  | `VA-PART`           | `features/meeting-participation.md`      |
-| Deployment and service (container, Compose, Kubernetes, native service and tray) | `VA-DEPLOY`         | `features/deployment-and-service.md`     |
-| Analytics, metrics and privacy                                                   | `VA-OBS`, `VA-PRIV` | `features/analytics-metrics-privacy.md`  |
-| Docs and onboarding                                                              | `VA-DOCS`           | `features/docs-and-onboarding.md`        |
-
-<!-- TODO: link each feature doc once its PR merges. -->
+| Area                                                                             | ID prefix           | Feature doc                                                                      |
+| :------------------------------------------------------------------------------- | :------------------ | :------------------------------------------------------------------------------- |
+| Meeting join and platforms                                                       | `VA-JOIN`           | [features/meeting-join-and-platforms.md](features/meeting-join-and-platforms.md) |
+| Voice pipeline (STT, TTS, VAD, turn-taking, interruptions)                       | `VA-VOICE`          | [features/voice-pipeline.md](features/voice-pipeline.md)                         |
+| Agent harness and tools (incl. MCP, permissions)                                 | `VA-AGENT`          | [features/agent-harness-and-tools.md](features/agent-harness-and-tools.md)       |
+| Meeting participation (modes, chat, whiteboard, screen, memory)                  | `VA-PART`           | [features/meeting-participation.md](features/meeting-participation.md)           |
+| Deployment and service (container, Compose, Kubernetes, native service and tray) | `VA-DEPLOY`         | [features/deployment-and-service.md](features/deployment-and-service.md)         |
+| Analytics, metrics and privacy                                                   | `VA-OBS`, `VA-PRIV` | [features/analytics-metrics-privacy.md](features/analytics-metrics-privacy.md)   |
+| Docs and onboarding                                                              | `VA-DOCS`           | [features/docs-and-onboarding.md](features/docs-and-onboarding.md)               |
 
 ## Sources
 
