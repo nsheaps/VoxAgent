@@ -24,5 +24,6 @@ The "specs" phase of the [workflow](../process/workflow.md). Each spec turns one
 | [meeting-participation.md](meeting-participation.md)           | Meeting participation          | `VA-PART`           | draft  |
 | [deployment-and-service.md](deployment-and-service.md)         | Deployment and service         | `VA-DEPLOY`         | draft  |
 | [analytics-metrics-privacy.md](analytics-metrics-privacy.md)   | Analytics, metrics and privacy | `VA-OBS`, `VA-PRIV` | draft  |
+| [docs-and-onboarding.md](docs-and-onboarding.md)               | Docs and onboarding            | `VA-DOCS`           | draft  |
 
 Status values: `draft` (merged, may change freely before code), `accepted` (code depends on it; changes need a decision record), `superseded`.
