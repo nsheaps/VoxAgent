@@ -85,7 +85,7 @@ Platforms follow the owner's order (Q-8): Zoom and Teams; then Slack, Discord an
 - **Why:** Q-8 puts Slack right after Zoom and Teams. Vibeconferencing lists Slack huddles ([VC §1][vc-sum]). Slack offers no app or bot API that joins a huddle with audio, so the agent uses a member or guest account created for it (meeting join spec §10.1).
 - **User story:** As an operator in a Slack workspace, I bring my agent into a huddle the same way I bring it into a Meet.
 - **Acceptance sketch:** A huddle link (or a channel with a join request) puts the agent in the huddle; captions or own STT for hearing; the huddle thread is its chat. Non-members and full huddles fail with a named reason.
-- **Edge cases:** The free plan allows two people per huddle. Captions are English only. Slack's position on agent-operated accounts is unverified (Q-60).
+- **Edge cases:** The free plan allows two people per huddle. Captions are English only. Slack's position on agent-operated accounts is unverified (Q-62).
 - **Privacy:** As VA-JOIN-01; the disclosure is posted in the huddle thread.
 
 ### VA-JOIN-09 Discord voice channel join
@@ -112,7 +112,7 @@ Platforms follow the owner's order (Q-8): Zoom and Teams; then Slack, Discord an
 - **Why:** Q-8 puts WhatsApp after Slack and Discord. Vibeconferencing has it in beta ([VC §2.5][vc-plat]); WhatsApp Web gained calls in July 2026.
 - **User story:** As an operator whose team talks on WhatsApp, I can bring the agent into our call.
 - **Acceptance sketch:** Starts only after the operator acknowledges WhatsApp's terms notice; a link with approval goes through the waiting room; a logged-out account fails with a named reason.
-- **Edge cases:** WhatsApp's terms restrict non-personal and automated use; the account may be banned (Q-60, VA-DOCS-09).
+- **Edge cases:** WhatsApp's terms restrict non-personal and automated use; the account may be banned (Q-62, VA-DOCS-09).
 - **Privacy:** As VA-JOIN-01.
 
 ### VA-JOIN-07 Answer inbound WhatsApp and Telegram calls from an allowlist
@@ -121,7 +121,7 @@ Platforms follow the owner's order (Q-8): Zoom and Teams; then Slack, Discord an
 - **Why:** Q-8 step 4; Vibeconferencing ships it ([VC §1][vc-sum]).
 - **User story:** As an operator, I call my agent from my phone's WhatsApp or Telegram and talk to it.
 - **Acceptance sketch:** Only allowlisted callers are answered (VA-PRIV-07); the disclosure is spoken first; nothing is answered until the operator acknowledges the platform's terms notice.
-- **Edge cases:** WhatsApp Business terms bar general-purpose AI assistants; Telegram's API terms restrict AI use of its data (Q-60). WhatsApp needs a public webhook endpoint.
+- **Edge cases:** WhatsApp Business terms bar general-purpose AI assistants; Telegram's API terms restrict AI use of its data (Q-62). WhatsApp needs a public webhook endpoint.
 - **Privacy:** Caller ids are secrets and only hashed in logs.
 
 ### VA-JOIN-22 Telegram group call join
@@ -130,7 +130,7 @@ Platforms follow the owner's order (Q-8): Zoom and Teams; then Slack, Discord an
 - **Why:** Q-8 step 4. Telegram bots cannot join calls; only user accounts can.
 - **User story:** As a group that meets in Telegram video chats, we can invite the agent.
 - **Acceptance sketch:** Starts only after the terms acknowledgement; joins by link; waits listen-only until a moderator lets it speak; documented errors map to named reasons.
-- **Edge cases:** Livestreams where nobody but the host may speak. Telegram's API terms on AI (Q-60).
+- **Edge cases:** Livestreams where nobody but the host may speak. Telegram's API terms on AI (Q-62).
 - **Privacy:** As VA-JOIN-01.
 
 ### VA-JOIN-11 Create a new meeting and join it

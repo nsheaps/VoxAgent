@@ -26,7 +26,7 @@ Option 2 and (b).
 - Steps 2 to 4 (Zoom, Teams; Slack, Discord, direct conversations; WhatsApp, Telegram) are `v1`; Jitsi, phone and SIP are `later`. The meeting join spec §1.1 keeps the owner's order as a ranked list; teams may work on several steps at once, but a platform's spec section exists before its code.
 - Adapters declare `attach: 'browser' | 'api' | 'telephony'`. Meet, Zoom, Teams, Slack and WhatsApp Web are `browser`; Discord, WhatsApp Business calling and Telegram are `api`; phone and SIP will be `telephony`. The session lifecycle, reasons and events stay the same for all three.
 - A **direct conversation** (one human and the agent, platform-hosted) is a session kind, not a new platform (`VA-JOIN-23`). The host machine's microphone stays out of scope.
-- WhatsApp and Telegram adapters refuse to start until the operator acknowledges the platform terms notice, because their terms may exclude AI agents ([Q-60](questions/Q-60-messaging-platform-terms.md)).
+- WhatsApp and Telegram adapters refuse to start until the operator acknowledges the platform terms notice, because their terms may exclude AI agents ([Q-62](questions/Q-62-messaging-platform-terms.md)).
 
 ## Consequences
 

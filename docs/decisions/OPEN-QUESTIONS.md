@@ -23,7 +23,7 @@ Each question has its own file under [questions/](questions/). This index lists 
 | [Q-40](questions/Q-40-local-speech-engine-placement.md)        | Local speech engine placement                         | In the worker, per session; a shared speech server is an opt-in configuration.                  | first worker implementation (MVP) |
 | [Q-41](questions/Q-41-service-high-availability.md)            | Service high availability                             | One replica; a restart interrupts the API and UI for seconds, not the calls.                    | Kubernetes target (v1)            |
 | [Q-50](questions/Q-50-reuse-vibeconferencing-calls-library.md) | Reuse the vibeconf-app calling library                | Reference only; no dependency or vendored code.                                                 | meeting join spec                 |
-| [Q-60](questions/Q-60-messaging-platform-terms.md)             | WhatsApp, Telegram and Slack terms for an AI agent    | Build in v1; WhatsApp and Telegram start only after the operator acknowledges the terms notice. | WhatsApp, Telegram adapters (v1)  |
+| [Q-62](questions/Q-62-messaging-platform-terms.md)             | WhatsApp, Telegram and Slack terms for an AI agent    | Build in v1; WhatsApp and Telegram start only after the operator acknowledges the terms notice. | WhatsApp, Telegram adapters (v1)  |
 
 ## Answered
 

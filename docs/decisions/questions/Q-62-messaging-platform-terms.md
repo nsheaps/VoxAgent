@@ -1,4 +1,4 @@
-# Q-60: WhatsApp, Telegram and Slack terms for an AI agent
+# Q-62: WhatsApp, Telegram and Slack terms for an AI agent
 
 - **Status:** open
 - **Needed by:** WhatsApp and Telegram adapters (v1, step 4 of Q-8); Slack adapter (v1, step 3)
