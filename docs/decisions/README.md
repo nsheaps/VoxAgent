@@ -20,3 +20,4 @@ Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | 
 | [0012](0012-encryption-key-management.md)   | Encryption at rest: key management      | decision     | proposed |
 | [0013](0013-media-plane-in-bot-worker.md)   | Media plane in the session's bot worker | decision     | proposed |
 | [0014](0014-service-state-store.md)         | Service state store and a single writer | decision     | proposed |
+| [0015](0015-workspace-map.md)               | Workspace map                           | decision     | proposed |

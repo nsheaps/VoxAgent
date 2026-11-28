@@ -1,8 +1,6 @@
 # Containers
 
-The processes and stores inside one VoxAgent deployment, and how they talk. "Container" means a separately running unit (a process or a store), not a Docker container; where each one runs on each target is in the deployment views.
-
-<!-- TODO: link the deployment views once docs/architecture/deployment.md exists. -->
+The processes and stores inside one VoxAgent deployment, and how they talk. "Container" means a separately running unit (a process or a store), not a Docker container; where each one runs on each target is in the [deployment views](deployment.md), and which workspace implements each one is in the [module map](module-map.md).
 
 ```mermaid
 flowchart TB

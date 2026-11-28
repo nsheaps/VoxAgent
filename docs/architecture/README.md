@@ -9,8 +9,8 @@ The "architecture" phase of the [workflow](../process/workflow.md): how the requ
 | [System context](system-context.md) | VoxAgent as one box: the people and outside systems it talks to, and what crosses each line       | draft  |
 | [Containers](containers.md)         | The processes and stores inside one deployment: service, bot workers, clients, speech, storage    | draft  |
 | [Runtime views](runtime.md)         | Session lifecycle, voice pipeline data flow, listen loop and harness interaction, service restart | draft  |
-
-<!-- TODO: add the deployment views and the module map as their PRs merge. -->
+| [Deployment views](deployment.md)   | Native macOS and Linux, container and Compose, Kubernetes (v1)                                    | draft  |
+| [Module map](module-map.md)         | Future Nx workspaces with their `scope:` and `platform:` tags and allowed dependencies            | draft  |
 
 ## Principles
 
@@ -36,3 +36,6 @@ These follow from the specs and the accepted-for-now decisions; every view must 
 | :----------------------------------------------------- | :-------------------------------------- | :------- |
 | [0013](../decisions/0013-media-plane-in-bot-worker.md) | Media plane in the session's bot worker | proposed |
 | [0014](../decisions/0014-service-state-store.md)       | Service state store and a single writer | proposed |
+| [0015](../decisions/0015-workspace-map.md)             | Workspace map                           | proposed |
+
+Owner questions raised in this phase: [Q-40](../decisions/questions/Q-40-local-speech-engine-placement.md) (local speech engine placement) and [Q-41](../decisions/questions/Q-41-service-high-availability.md) (service high availability).
