@@ -15,4 +15,4 @@ Run `voxagentd` as its own OS-registered service (macOS LaunchAgent via SMAppSer
 
 ## Consequences
 
-Tauri helper binaries are children of the app and may not survive its exit, so the service needs its own registration. macOS starts per-user agents at login, not boot (Q-8). Mic capture on macOS may need the signed UI app (spike S2). Linux tray needs a launcher fallback (GNOME). Rust layer in Tauri (Q-9).
+Tauri helper binaries are children of the app and may not survive its exit, so the service needs its own registration. macOS starts per-user agents at login, not boot (Q-15). Mic capture on macOS may need the signed UI app (spike S2). Linux tray needs a launcher fallback (GNOME). Rust layer in Tauri (Q-16).

@@ -15,4 +15,4 @@ One Vite + React web app served by the backend and loaded by the desktop window;
 
 ## Consequences
 
-Shared UI for web and desktop. Final UI framework pending Q-12.
+Shared UI for web and desktop. Final UI framework pending Q-19.

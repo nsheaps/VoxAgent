@@ -15,4 +15,4 @@ sherpa-onnx as the single local engine (Parakeet, Whisper, Kokoro, Silero VAD), 
 
 ## Consequences
 
-Licence checks outstanding: Parakeet v3 (sources disagree), Silero, Moonshine weights. Model downloads need an opt-in decision (Q-14).
+Licence checks outstanding: Parakeet v3 (sources disagree), Silero, Moonshine weights. Model downloads need an opt-in decision (Q-20).

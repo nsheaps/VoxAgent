@@ -15,4 +15,4 @@ OpenTelemetry JS SDK plus a local Prometheus `/metrics`; analytics events go to 
 
 ## Consequences
 
-Default-on for non-enterprise needs an endpoint operator (Q-13). Events never contain transcripts, audio or secrets (.claude/rules/privacy-analytics.md).
+Default-on for non-enterprise needs an endpoint operator (Q-10). Events never contain transcripts, audio or secrets (.claude/rules/privacy-analytics.md).

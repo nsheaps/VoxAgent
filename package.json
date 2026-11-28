@@ -18,7 +18,7 @@
     "lint": "bun run lint:code && bun run lint:format && bun run lint:workflows && bun run check:pins",
     "lint:code": "nx show projects > /dev/null && eslint .",
     "lint:format": "prettier --check .",
-    "lint:workflows": "bun scripts/ci/no-inline-logic.ts",
+    "lint:workflows": "bun scripts/ci/no-inline-logic.ts && bun scripts/ci/no-fake-green.ts",
     "check:pins": "bun scripts/ci/check-pins.ts",
     "format": "prettier --write .",
     "typecheck": "nx run-many -t typecheck && tsc --noEmit -p tsconfig.tools.json",
