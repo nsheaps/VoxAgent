@@ -73,6 +73,8 @@ Each workspace has `nx.tags` in its `package.json`, a reference page at `docs/re
 
 - `ci.yml` calls reusable `_lint`, `_typecheck`, `_test-unit`, `_test-integration`, `_build` and `_security`; `pr-title.yml` checks the Conventional Commit title.
 - Every `run:` step is ONE command, `mise run <task>`; `scripts/ci/no-inline-logic.ts` (part of `lint`) fails a step with `&&`, `;` or several lines. Put logic in a mise task or `scripts/ci/*.ts` with a test beside it.
+- `scripts/ci/no-fake-green.ts` (part of `lint`) fails `if-no-files-found: warn|ignore`, `continue-on-error`, and swallowed `release upload`; unbuilt work is a job that emits `::warning::`.
+- `scripts/ci/check-required-checks.ts` (every `ci.yml` job must be a required check in `.github/settings.yml`) exists and is tested but is not wired into `lint` until `.github/settings.yml` lands (needs the repo-settings automation and owner decision Q-3).
 - Never add `[skip ci]` to a commit by hand.
 
 ## Claude Code web notes
