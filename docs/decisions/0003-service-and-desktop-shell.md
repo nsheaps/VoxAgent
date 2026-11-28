@@ -40,3 +40,12 @@ Rust is allowed only in the Tauri shell crate. The service, workers, CLI, UI and
 ## Follow-up
 
 Items R-1 to R-6 are tracked in [#71](https://github.com/nsheaps/VoxAgent/issues/71).
+
+## Update 2026-11-28: macOS service modes (Q-15 answered)
+
+The owner answered [Q-15](questions/Q-15-login-vs-boot-macos.md): login start is acceptable for now; a Homebrew service and/or a LaunchDaemon, with the LaunchDaemon preferred. The service/UI split above is unchanged. The macOS registration now has two modes, specified in [deployment spec §3.4](../specs/deployment-and-service.md#34-macos-service-modes):
+
+- **Agent mode** (default, MVP): the LaunchAgent above, registered by the app with `SMAppService` or by `brew services start voxagent`.
+- **Daemon mode** (opt-in, v1, `VA-DEPLOY-19`): a LaunchDaemon in the system domain, written to `/Library/LaunchDaemons` by `sudo voxagentd service install --mode daemon`, running as a non-root role account `_voxagent`. The tray and UI stay per-user clients over loopback HTTP with a group-readable operator token, not a Unix socket, so every target keeps one transport; R-6 still decides how the Rust side makes those calls. `sudo brew services` is not used because it runs the service as root. `SMAppService.daemon` can replace the plist file later for signed app installs (Q-30).
+
+Agent mode stays the default because a daemon gets no UI, no TCC prompts and no data protection keychain (Apple TN2083, TN3137, DTS forum answers), and the macOS speech frameworks behind the default voice are not known to work in the system context (spike S6). Whether to make the daemon the default is owner question [Q-61](questions/Q-61-macos-daemon-vs-agent.md).

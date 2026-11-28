@@ -13,11 +13,11 @@ Terms used below:
 
 ### VA-DEPLOY-04 Native macOS app with a background service
 
-- **What:** On macOS, the service starts at login (owner question Q-15) and keeps running in the background; it owns every session.
+- **What:** On macOS, the service starts at login as a per-user LaunchAgent, registered by the app or as a Homebrew service (owner question Q-15), and keeps running in the background; it owns every session. Starting at boot as a LaunchDaemon, the owner's preferred mode, is VA-DEPLOY-19 (v1).
 - **Why:** Owner constraint. Vibeconferencing's app is the session: closing it ends the calls ([VC §2.12][vc-deploy]).
 - **User story:** As a Mac user, my scheduled agent joins its 9 am call even if I never opened the VoxAgent window.
-- **Acceptance sketch:** Installs as a signed app; the service starts at login without a visible window; it restarts after a crash; it can be stopped and disabled from the tray and settings.
-- **Edge cases:** OS permissions (microphone, screen recording, accessibility) that must be granted once from a visible UI. Sleep and wake during a call. User logs out.
+- **Acceptance sketch:** Installs as a signed app or with Homebrew (`brew services start voxagent`); the service starts at login without a visible window; it restarts after a crash; it can be stopped and disabled from the tray and settings.
+- **Edge cases:** OS permissions that must be granted once from a visible UI (the service needs no microphone, since meeting audio comes from the bot's browser, Q-17). Sleep and wake during a call. User logs out (sessions end). The Mac reboots and nobody logs in (nothing runs until login; see VA-DEPLOY-19).
 - **Privacy:** A background service that can hear calls must be visible: tray icon always present while running, sessions listed (VA-DEPLOY-06).
 
 ### VA-DEPLOY-05 Native Linux app with a background service
@@ -142,6 +142,15 @@ Terms used below:
 - **User story:** As a privacy officer, I can verify what VoxAgent sends where.
 - **Acceptance sketch:** CI runs a session with all egress except an allow-list blocked and logged; any unexpected connection fails the test.
 - **Privacy:** This is the privacy guarantee in testable form.
+
+### VA-DEPLOY-19 macOS daemon mode (start at boot)
+
+- **What:** An opt-in macOS mode in which the service runs as a LaunchDaemon: it starts at boot, before anyone logs in, and keeps sessions running across logout and user switching. The tray and UI stay per-user clients.
+- **Why:** The owner prefers a LaunchDaemon (Q-15). Whether it becomes the default is Q-61.
+- **User story:** As the owner of an always-on Mac mini, my agents' service is up after a power cut without anyone logging in.
+- **Acceptance sketch:** One administrator command installs it and switches back; the service never runs as root; operators' trays reach it, other local users cannot; features a daemon cannot have (UI, notifications, possibly the macOS system voices) are hidden, not broken.
+- **Edge cases:** FileVault keeps the Mac locked at startup until someone unlocks it. Harnesses that attach from a user session are absent while nobody is logged in. Homebrew's `sudo brew services` would run it as root and is not supported.
+- **Privacy:** With nobody logged in there is no tray to show that an agent is in a call; the deployment guide says so, and the tray shows what ran when the operator next logs in.
 
 ## Non-goals
 
