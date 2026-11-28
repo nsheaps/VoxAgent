@@ -5,6 +5,12 @@ Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | 
 - Template: [template.md](template.md)
 - Owner questions: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md)
 
-| ID                                        | Title                     | Type         | Status   |
-| :---------------------------------------- | :------------------------ | :----------- | :------- |
-| [0001](0001-ai-structure-bootstrapped.md) | AI structure bootstrapped | notification | proposed |
+| ID                                          | Title                              | Type         | Status   |
+| :------------------------------------------ | :--------------------------------- | :----------- | :------- |
+| [0001](0001-ai-structure-bootstrapped.md)   | AI structure bootstrapped          | notification | proposed |
+| [0003](0003-service-and-desktop-shell.md)   | Service/UI split and desktop shell | decision     | proposed |
+| [0004](0004-backend-runtime.md)             | Backend runtime                    | decision     | proposed |
+| [0005](0005-ui-and-docs-frameworks.md)      | UI and docs frameworks             | decision     | proposed |
+| [0006](0006-harness-layer-acp.md)           | Agent harness layer                | decision     | proposed |
+| [0007](0007-local-speech.md)                | Local speech engines               | decision     | proposed |
+| [0008](0008-observability-and-analytics.md) | Observability and analytics        | decision     | proposed |
