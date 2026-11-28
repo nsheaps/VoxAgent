@@ -1,0 +1,42 @@
+name: Docs
+
+# Builds the docs site (apps/docs) and uploads it as a GitHub Pages artifact.
+# Reusable; called from ci.yml on every PR and push. Read-only: it holds no
+# write token, so the third-party build code (bun install, Astro) cannot
+# publish anything. _deploy-docs.yml publishes the artifact from main.
+# PRs get the same artifact (run summary > Artifacts: github-pages) to inspect;
+# GitHub Pages with the Actions source serves one site per repository, so there
+# is no per-PR preview URL (see docs/decisions/OPEN-QUESTIONS.md).
+# Every job: checkout -> mise -> mise run install -> mise run <task>.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: Build docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install mise
+        uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5
+
+      - name: Install dependencies
+        run: mise run install
+
+      # Syncs docs/, builds the site and link-checks it. Fails the job on any broken link.
+      - name: mise run docs:build
+        run: mise run docs:build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/docs/dist
+          retention-days: 7

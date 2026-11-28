@@ -2,13 +2,13 @@
 
 The documentation site: Astro Starlight rendering the repository's `docs/` folder.
 
-| Field      | Value                                                                   |
-| ---------- | ----------------------------------------------------------------------- |
-| Path       | `apps/docs/`                                                            |
-| Licence    | GPL-3.0-only (the repository licence)                                   |
-| Nx tags    | `scope:docs`, `platform:web`                                            |
-| Depends on | no workspace packages                                                   |
-| Status     | Builds and link-checks locally; publishing is a separate workflow (Q-1) |
+| Field      | Value                                                                      |
+| ---------- | -------------------------------------------------------------------------- |
+| Path       | `apps/docs/`                                                               |
+| Licence    | GPL-3.0-only (the repository licence)                                      |
+| Nx tags    | `scope:docs`, `platform:web`                                               |
+| Depends on | no workspace packages                                                      |
+| Status     | Builds and link-checks in CI; publishes once GitHub Pages is enabled (Q-1) |
 
 ## Role
 
@@ -36,8 +36,18 @@ The sidebar has one group per top-level folder of `docs/`, so a new folder (for 
 ## Commands
 
 - `mise run docs:dev`: sync and start the dev server.
+- `mise run docs:build`: build and link-check only this workspace (what CI's `_docs` job runs).
 - `mise run build`: includes this workspace; the link check is part of it.
 - `mise exec -- bun run test:unit apps/docs`: unit tests for the converters and the link checker.
+
+## Publishing
+
+Two jobs in `ci.yml`, both with read-only build code:
+
+1. `docs` ([`_docs.yml`](https://github.com/nsheaps/VoxAgent/blob/main/.github/workflows/_docs.yml)) runs on every PR and push: `mise run docs:build`, then uploads `apps/docs/dist` as a GitHub Pages artifact. On a PR the artifact (run summary, Artifacts) is the way to inspect the rendered site.
+2. `deploy-docs` ([`_deploy-docs.yml`](https://github.com/nsheaps/VoxAgent/blob/main/.github/workflows/_deploy-docs.yml)) runs on push to `main` only, after every other job. It runs `mise run pages:status` ([`scripts/ci/pages-status.ts`](https://github.com/nsheaps/VoxAgent/blob/main/scripts/ci/pages-status.ts)), which asks the GitHub API whether Pages is enabled with the GitHub Actions source. If it is not, the job emits `::warning::` and skips the deploy, so `main` stays green until the owner enables Pages (open question Q-1). Any other API answer fails the job rather than guessing. Otherwise `actions/deploy-pages` publishes the artifact to <https://nsheaps.github.io/VoxAgent/>.
+
+The `deploy-docs` job is skipped on PRs and a skipped reusable-workflow job does not report its check context, so it is listed in `OPTIONAL_CI_JOBS` in `scripts/ci/check-required-checks.ts`; the `docs` job is the required check for the site. There is no per-PR preview URL: Pages with the Actions source serves one site per repository (see [open questions](../../decisions/OPEN-QUESTIONS.md)).
 
 ## Code
 

@@ -1,0 +1,53 @@
+name: Deploy Docs
+
+# Publishes the Pages artifact built by _docs.yml. Reusable; called from ci.yml
+# on push to main only, after every gate and the docs build pass.
+#
+# GitHub Pages may not be enabled yet (open question Q-1: Settings > Pages >
+# Source: GitHub Actions). The job asks the API first (scripts/ci/pages-status.ts,
+# `mise run pages:status`); if Pages is not enabled it emits ::warning:: and
+# skips the deploy, so main never goes red over an owner setup step. Once
+# enabled, the next push to main publishes.
+#
+# This job installs nothing from npm: it runs one script (Bun, from mise) and
+# actions/deploy-pages. The write-capable permissions are only here.
+# Every job: checkout -> mise -> mise run <task>.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  run:
+    name: Deploy docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A newer pending deploy replaces an older pending one; a running one finishes.
+    concurrency:
+      group: deploy-docs
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install mise
+        uses: jdx/mise-action@9149ea85001c7435d5a66bb127d6a1b6227cb0a5 # v5
+
+      - name: mise run pages:status
+        id: pages
+        run: mise run pages:status
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/deploy-pages@v5

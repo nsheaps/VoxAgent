@@ -12,7 +12,10 @@ export const GITHUB_ACTIONS_APP_ID = 15368;
  * other `ci.yml` job must be a required check, so a new job is gated unless it
  * is added here on purpose.
  */
-export const OPTIONAL_CI_JOBS: Readonly<Record<string, string>> = {};
+export const OPTIONAL_CI_JOBS: Readonly<Record<string, string>> = {
+  'deploy-docs':
+    'runs on push to main only; on a PR it is skipped and a skipped reusable-workflow job does not report the "deploy-docs / Deploy docs" context, so requiring it would block every PR',
+};
 
 interface Workflow {
   jobs?: Record<string, { name?: string; uses?: string }>;
