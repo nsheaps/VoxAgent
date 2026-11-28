@@ -1,0 +1,145 @@
+# Analytics, metrics and privacy
+
+What VoxAgent measures, who sees it, and how it treats the people in the call. IDs `VA-OBS-*` (analytics and metrics) and `VA-PRIV-*` (privacy and consent) from the [feature matrix](../feature-matrix.md#obs-analytics-and-metrics).
+
+Owner rules ([.claude/rules/privacy-analytics.md](../../../.claude/rules/privacy-analytics.md)):
+
+- One setting disables all product analytics; default on for non-enterprise, off for enterprise. With it off, or with every provider self-hosted or local, VoxAgent sends no data off the machine.
+- Users see their own usage analytics in the app. Prometheus `/metrics` is separate, local, and never pushed anywhere by default.
+- Transcripts, audio and secrets never go into analytics events. Every event is documented in the spec.
+
+Neither reference product has product analytics or metrics ([VC §2.15][vc-analytics], [VX §9][vx-ui]), and neither has a consent or recording-notice flow ([VC §2.10][vc-safety]). Both are VoxAgent differentiators.
+
+Three kinds of data are kept apart throughout:
+
+| Kind                    | Example                                                 | Where it goes                                                                                                      |
+| :---------------------- | :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------- |
+| **Meeting content**     | audio, transcript, chat, boards, recordings             | Only the operator's deployment and the providers the operator chose. Never analytics.                              |
+| **Product analytics**   | "a session started on Meet", "STT provider kind: local" | Shown to the user; sent to a destination only when analytics is on and a destination is set (owner question Q-10). |
+| **Operational metrics** | latency histograms, error counts                        | Local Prometheus endpoint; scraped by the operator's own tools.                                                    |
+
+## MVP
+
+### VA-OBS-01 One analytics switch
+
+- **What:** A single setting turns all product analytics on or off. Default on for non-enterprise deployments, off for enterprise.
+- **Why:** Owner constraint. How a deployment is marked enterprise is owner question Q-11.
+- **User story:** As a user, I turn analytics off in one place and know nothing more is sent.
+- **Acceptance sketch:** The switch is in the setup wizard (VA-DOCS-01) and settings; turning it off stops event sending immediately and discards queued events not yet sent; the state is shown in the UI.
+- **Edge cases:** Changing the setting while offline. Enterprise deployments where a user tries to turn it on (allowed or locked, per spec).
+- **Privacy:** Off means zero analytics egress, verified by VA-DEPLOY-15.
+
+### VA-OBS-02 Self-hosted or local analytics destination
+
+- **What:** Analytics can go to a collector the operator runs, or stay local (visible in the app only).
+- **Why:** Owner constraint: fully self-hosted means zero egress.
+- **User story:** As a self-hoster, I collect my team's usage on my own server.
+- **Acceptance sketch:** Destination is a setting; with no destination set, events are kept locally only (the default we proceed with for Q-10).
+- **Edge cases:** Destination unreachable (bounded local queue; old events dropped, not grown without limit).
+- **Privacy:** Destination shown on the privacy page in the app.
+
+### VA-OBS-03 Usage analytics visible to the user
+
+- **What:** An in-app page showing the user's own usage: meetings joined, time in calls, speaking time, interruptions, provider kinds used, failures and latency trends.
+- **Why:** Owner constraint; neither reference product offers it.
+- **User story:** As a user, I see how much my agent talked this week and how fast it responded.
+- **Acceptance sketch:** Works with analytics off (computed locally); shows exactly the events that would be (or were) sent when on.
+- **Edge cases:** Several users on one shared backend (each sees their own; admins see aggregates, per spec).
+- **Privacy:** The page doubles as the transparency view: what you see is what is sent.
+
+### VA-OBS-04 Documented event catalogue
+
+- **What:** Every analytics event is listed in the spec with its fields, purpose and an example; the app cannot send an undocumented event.
+- **Why:** Owner rule.
+- **User story:** As a privacy reviewer, I can read the full list of what VoxAgent reports.
+- **Acceptance sketch:** Events are checked against the catalogue in CI; fields never include transcript text, audio, chat, participant names, meeting links or secrets.
+- **Edge cases:** Error messages that embed content (must be reduced to error codes).
+- **Privacy:** Core control.
+
+### VA-OBS-05 Prometheus metrics
+
+- **What:** A local `/metrics` endpoint in Prometheus format for operators.
+- **Why:** Owner constraint.
+- **User story:** As an operator, I add VoxAgent to my existing Prometheus and alert on failed joins.
+- **Acceptance sketch:** Available on every deployment target; not pushed anywhere by default; authentication and bind address configurable; metric names documented.
+- **Edge cases:** High-cardinality labels (no per-meeting or per-person labels).
+- **Privacy:** No content and no personal data in metric names or labels.
+
+### VA-OBS-06 Pipeline latency and health metrics
+
+- **What:** Metrics for each stage of hearing, deciding and speaking (VAD, STT, turn wait, agent think time, TTS, playback), plus join outcomes and errors.
+- **Why:** Makes the latency budget (VA-VOICE-22) measurable; Vexa exposes pipeline depth in its health check ([VX §9][vx-ui]).
+- **User story:** As an operator, I see that remote TTS adds a second and switch to a local voice.
+- **Acceptance sketch:** Each stage has a histogram; join failures are counted by typed reason (VA-JOIN-15).
+- **Privacy:** Timings and counts only.
+
+### VA-OBS-07 Per-call logs, shared only on request
+
+- **What:** Each session has a log for debugging; sharing it (for example in a bug report) is an explicit user action that shows what will be shared.
+- **Why:** Parity: Vibeconferencing's "Share this call's log", with continuous remote logging off by default ([VC §2.10][vc-safety]).
+- **User story:** As a user hitting a bug, I attach my call log to an issue after reviewing it.
+- **Acceptance sketch:** Logs stay local; sharing offers to strip transcript text; logs follow retention (VA-PRIV-05).
+- **Privacy:** Logs may contain transcript text, so they are treated as meeting content.
+
+### VA-PRIV-01 AI disclosure on join
+
+- **What:** When admitted, the agent tells the meeting it is an AI agent, who it acts for, and whether it transcribes or records; the text is configurable.
+- **Why:** No consent or disclosure flow exists in either reference product ([VC §2.10][vc-safety]). Whether a user may turn it off is owner question Q-9.
+- **User story:** As a participant, I know an AI is listening and on whose behalf.
+- **Acceptance sketch:** Spoken and posted to chat by default; also on the avatar when there is one; repeated for late joiners where the platform shows joins.
+- **Edge cases:** Silent mode (chat only). Platforms without chat.
+- **Privacy:** The core consent signal.
+
+### VA-PRIV-03 Data-flow visibility
+
+- **What:** For each session the UI shows which outside parties receive its data: the meeting platform, the STT and TTS providers, the harness's model provider (as far as VoxAgent knows), and analytics.
+- **Why:** Remote providers, and realtime voice in particular, send participant audio off the machine ([VC §2.10][vc-safety]).
+- **User story:** As an operator, I see at a glance that this session's audio goes only to my local model.
+- **Acceptance sketch:** Shown before joining and during the session; changes when providers change.
+- **Privacy:** Makes egress visible.
+
+### VA-PRIV-04 Delete a meeting's data
+
+- **What:** The operator can delete a session's transcript, chat, boards, recordings and logs.
+- **Why:** Vexa ships deletion of meeting artefacts ([VX §1][vx-sum]).
+- **User story:** As an operator, when a participant asks, I delete everything from that meeting.
+- **Acceptance sketch:** Deletes from the deployment's storage; refused while the session is live (as Vexa does) or ends it first, per spec; logged without content.
+- **Edge cases:** Data already sent to a remote provider (outside VoxAgent's control; the UI says so). Backups.
+- **Privacy:** Core data control.
+
+## v1
+
+### VA-PRIV-02 Recording consent
+
+- **What:** Recording starts only after an announcement, shows a visible indicator for its whole duration, and stops if the operator or (per policy) a participant objects.
+- **Why:** Ships with recording (VA-PART-12); no consent flow upstream ([VC §3][vc-gaps]).
+- **Acceptance sketch:** No recording file exists for audio before the announcement finished.
+
+### VA-PRIV-05 Configurable retention
+
+- **What:** Meeting content is deleted automatically after a configurable period, per kind (transcripts, recordings, logs).
+- **Why:** Vexa has no retention policy ([VX §10][vx-sec]).
+- **Acceptance sketch:** Defaults documented; expired data is removed by a scheduled job and the removal is counted in metrics.
+
+### VA-PRIV-06 Encryption at rest
+
+- **What:** Transcripts, recordings, boards and secrets are encrypted on disk.
+- **Why:** Planned but not shipped in Vexa ([VX §13][vx-gaps]).
+- **Acceptance sketch:** A copied data directory without the key reveals no content.
+
+## Later
+
+| ID         | Feature                                                     | Note                                                                                                                        |
+| :--------- | :---------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| VA-OBS-08  | Example dashboards for the metrics                          | Once metric names settle.                                                                                                   |
+| VA-PRIV-07 | Inbound-call allowlists and passcodes, set only by the user | Ships with inbound calls (VA-JOIN-07, 08); upstream makes them settings-only, never API-changeable ([VC §2.10][vc-safety]). |
+| VA-PRIV-08 | Enterprise SSO and SCIM                                     | Planned in Vexa ([VX §11][vx-road]); for shared remote backends.                                                            |
+
+[vc-safety]: ../../research/vibe-conferencing-feature-inventory.md#210-permissions-and-safety
+[vc-analytics]: ../../research/vibe-conferencing-feature-inventory.md#215-analytics
+[vc-gaps]: ../../research/vibe-conferencing-feature-inventory.md#3-ux-observations-strengths-gaps
+[vx-sum]: ../../research/vexa-feature-inventory.md#1-summary-table
+[vx-ui]: ../../research/vexa-feature-inventory.md#9-ui-sdks-analytics
+[vx-sec]: ../../research/vexa-feature-inventory.md#10-security-and-privacy
+[vx-road]: ../../research/vexa-feature-inventory.md#11-roadmap-and-planned-work-consolidated
+[vx-gaps]: ../../research/vexa-feature-inventory.md#13-gaps-and-weaknesses-voxagent-could-beat
