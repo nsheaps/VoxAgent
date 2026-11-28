@@ -24,6 +24,10 @@ Option 1.
 - Access goes through one storage package with forward-only migrations and a schema version the service checks at start ([deployment spec §3.1](../specs/deployment-and-service.md#31-configuration-and-data)).
 - `voxagentd backup` uses SQLite's online backup plus a copy of the content files; restore requires an empty data directory (`VA-DEPLOY-14`).
 
+## Note 2026-11-28: usage history
+
+The analytics event store is the local usage store of the [analytics spec §3.5](../specs/analytics-metrics-privacy.md#35-local-usage-store): `usage_events`, `analytics_outbox`, `usage_metric_hourly` and `usage_deletions`, pruned hourly to `usage.retentionDays` (30 days by default, owner answer to Q-10). These tables hold no meeting content and are not envelope-encrypted. Estimated size after 30 days: about 25 MB for one heavy user and about 135 MB for 1,000 sessions a day (spec §3.5.4).
+
 ## Consequences
 
 - No service high availability: during a service restart the API is down for seconds, while running calls continue in their workers and buffer events (decision 0013). Whether that is enough is [Q-41](questions/Q-41-service-high-availability.md).

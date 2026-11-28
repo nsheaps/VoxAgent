@@ -154,16 +154,16 @@ Targets are the product team's default. Items that need the owner are listed in 
 
 ### OBS: analytics and metrics
 
-| ID        | Feature                                                                                        | Vibeconf | Vexa                              | Target | Kind   | Rationale                                                      | Source                                                   |
-| :-------- | :--------------------------------------------------------------------------------------------- | :------- | :-------------------------------- | :----- | :----- | :------------------------------------------------------------- | :------------------------------------------------------- |
-| VA-OBS-01 | One setting turns all product analytics off; default on for non-enterprise, off for enterprise | none     | none                              | MVP    | diff   | Owner constraint.                                              | [privacy rule](../../.claude/rules/privacy-analytics.md) |
-| VA-OBS-02 | Analytics can be sent to a self-hosted collector or kept local                                 | none     | none                              | MVP    | diff   | Owner constraint: fully self-hosted means no analytics egress. | [privacy rule](../../.claude/rules/privacy-analytics.md) |
-| VA-OBS-03 | Users see their own usage analytics in the app                                                 | none     | none                              | MVP    | diff   | Owner constraint; neither product has analytics.               | [VC §2.15][vc-analytics], [VX §9][vx-ui]                 |
-| VA-OBS-04 | Documented event catalogue; no transcripts, audio or secrets in events                         | none     | none                              | MVP    | diff   | Owner constraint.                                              | [privacy rule](../../.claude/rules/privacy-analytics.md) |
-| VA-OBS-05 | Prometheus `/metrics`, local, never pushed by default                                          | none     | none                              | MVP    | diff   | Owner constraint.                                              | [privacy rule](../../.claude/rules/privacy-analytics.md) |
-| VA-OBS-06 | Pipeline latency and health metrics (hear, think, speak; queue depth; errors)                  | none     | beta (health with pipeline depth) | MVP    | diff   | Makes VA-VOICE-22 measurable.                                  | [VX §9][vx-ui]                                           |
-| VA-OBS-07 | Per-call logs; sharing a log is an explicit user action                                        | shipped  | none                              | MVP    | parity | Debugging without continuous remote logging.                   | [VC §2.10][vc-safety]                                    |
-| VA-OBS-08 | Example dashboards for the metrics                                                             | none     | none                              | later  | diff   | Nice to have once metrics settle.                              | [VX §9][vx-ui]                                           |
+| ID        | Feature                                                                                 | Vibeconf | Vexa                              | Target | Kind   | Rationale                                                      | Source                                                   |
+| :-------- | :-------------------------------------------------------------------------------------- | :------- | :-------------------------------- | :----- | :----- | :------------------------------------------------------------- | :------------------------------------------------------- |
+| VA-OBS-01 | One setting turns all product analytics off; default on for every deployment            | none     | none                              | MVP    | diff   | Owner constraint.                                              | [privacy rule](../../.claude/rules/privacy-analytics.md) |
+| VA-OBS-02 | Analytics go to a VoxAgent intake by default, or to a self-hosted intake, or stay local | none     | none                              | MVP    | diff   | Owner constraint: fully self-hosted means no analytics egress. | [privacy rule](../../.claude/rules/privacy-analytics.md) |
+| VA-OBS-03 | Users see their own usage analytics in the app                                          | none     | none                              | MVP    | diff   | Owner constraint; neither product has analytics.               | [VC §2.15][vc-analytics], [VX §9][vx-ui]                 |
+| VA-OBS-04 | Documented event catalogue; no transcripts, audio or secrets in events                  | none     | none                              | MVP    | diff   | Owner constraint.                                              | [privacy rule](../../.claude/rules/privacy-analytics.md) |
+| VA-OBS-05 | Prometheus `/metrics`, local, never pushed by default                                   | none     | none                              | MVP    | diff   | Owner constraint.                                              | [privacy rule](../../.claude/rules/privacy-analytics.md) |
+| VA-OBS-06 | Pipeline latency and health metrics (hear, think, speak; queue depth; errors)           | none     | beta (health with pipeline depth) | MVP    | diff   | Makes VA-VOICE-22 measurable.                                  | [VX §9][vx-ui]                                           |
+| VA-OBS-07 | Per-call logs; sharing a log is an explicit user action                                 | shipped  | none                              | MVP    | parity | Debugging without continuous remote logging.                   | [VC §2.10][vc-safety]                                    |
+| VA-OBS-08 | Example dashboards for the metrics                                                      | none     | none                              | later  | diff   | Nice to have once metrics settle.                              | [VX §9][vx-ui]                                           |
 
 ### PRIV: privacy and consent
 
@@ -257,8 +257,8 @@ These are also in [docs/decisions/OPEN-QUESTIONS.md](../decisions/OPEN-QUESTIONS
 3. **Q-7** (answered) Which "Hermes" is meant? Owner: [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research.
 4. **Q-8** Answered 2026-11-28: after Meet, Zoom and Teams; then Slack and Discord; then WhatsApp and Telegram (all v1); phone, Jitsi and SIP later.
 5. **Q-9** AI disclosure on join (VA-PRIV-01): always on, or may a user turn it off? Answered 2026-11-28: on by default, and the operator can turn it off.
-6. **Q-10** Where does default-on analytics go for non-enterprise users (a project-run collector, or nothing until the user configures one)? A project-run collector means data leaves the machine by default.
-7. **Q-11** What makes a deployment "enterprise" for the analytics default (an install-time setting, an edition, a licence)?
+6. **Q-10** Where does default-on analytics go? Answered (owner, 2026-11-28): to a VoxAgent-operated intake, service to be chosen (Q-60); usage history in Prometheus plus SQLite, 30 days.
+7. **Q-11** What makes a deployment "enterprise"? Answered (owner, 2026-11-28): it does not affect the analytics default; it only describes a deployment run as a service for many users.
 
 [vc]: ../research/vibe-conferencing-feature-inventory.md
 [vc-id]: ../research/vibe-conferencing-feature-inventory.md#0-identity-and-confidence-read-first

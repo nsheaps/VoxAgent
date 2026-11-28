@@ -4,7 +4,7 @@ What VoxAgent measures, who sees it, and how it treats the people in the call. I
 
 Owner rules ([.claude/rules/privacy-analytics.md](../../../.claude/rules/privacy-analytics.md)):
 
-- One setting disables all product analytics; default on for non-enterprise, off for enterprise. Off means no analytics egress.
+- One setting disables all product analytics; default on for every deployment (owner, Q-11: an enterprise deployment, meaning one run as a service for many users, has the same default). Off means no analytics egress.
 - Zero egress (analytics off, every provider local): VoxAgent connects only to the meeting platform, plus any providers self-hosted on the operator's own hosts; the harness still reaches its own model provider, which VoxAgent does not control (VA-DEPLOY-15).
 - Users see their own usage analytics in the app. Prometheus `/metrics` is separate, local, and never pushed anywhere by default.
 - Transcripts, audio and secrets never go into analytics events. Every event is documented in the spec.
@@ -13,38 +13,38 @@ Neither reference product has product analytics or metrics ([VC §2.15][vc-analy
 
 Three kinds of data are kept apart throughout:
 
-| Kind                    | Example                                                 | Where it goes                                                                                                      |
-| :---------------------- | :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------- |
-| **Meeting content**     | audio, transcript, chat, boards, recordings             | Only the operator's deployment and the providers the operator chose. Never analytics.                              |
-| **Product analytics**   | "a session started on Meet", "STT provider kind: local" | Shown to the user; sent to a destination only when analytics is on and a destination is set (owner question Q-10). |
-| **Operational metrics** | latency histograms, error counts                        | Local Prometheus endpoint; scraped by the operator's own tools.                                                    |
+| Kind                    | Example                                                 | Where it goes                                                                                                                                  |
+| :---------------------- | :------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Meeting content**     | audio, transcript, chat, boards, recordings             | Only the operator's deployment and the providers the operator chose. Never analytics.                                                          |
+| **Product analytics**   | "a session started on Meet", "STT provider kind: local" | Shown to the user; sent to the analytics intake (VoxAgent-operated by default, or the operator's own) only when analytics is on (owner, Q-10). |
+| **Operational metrics** | latency histograms, error counts                        | Local Prometheus endpoint; scraped by the operator's own tools.                                                                                |
 
 ## MVP
 
 ### VA-OBS-01 One analytics switch
 
-- **What:** A single setting turns all product analytics on or off. Default on for non-enterprise deployments, off for enterprise.
-- **Why:** Owner constraint. How a deployment is marked enterprise is owner question Q-11.
+- **What:** A single setting turns all product analytics on or off. Default on for every deployment.
+- **Why:** Owner constraint. Whether a deployment is an enterprise one has no bearing on the default (owner, Q-11).
 - **User story:** As a user, I turn analytics off in one place and know nothing more is sent.
 - **Acceptance sketch:** The switch is in the setup wizard (VA-DOCS-01) and settings; turning it off stops event sending immediately and discards queued events not yet sent; the state is shown in the UI.
-- **Edge cases:** Changing the setting while offline. Enterprise deployments where a user tries to turn it on (allowed or locked, per spec).
+- **Edge cases:** Changing the setting while offline.
 - **Privacy:** Off means zero analytics egress, verified by VA-DEPLOY-15.
 
-### VA-OBS-02 Self-hosted or local analytics destination
+### VA-OBS-02 Analytics intake
 
-- **What:** Analytics can go to a collector the operator runs, or stay local (visible in the app only).
+- **What:** Software usage analytics go to a VoxAgent-operated intake by default (owner, Q-10); an operator can point them at an intake they run, or turn export off and keep them local. The intake is a documented, vendor-neutral contract; which service backs VoxAgent's own intake is owner question Q-60.
 - **Why:** Owner constraint: a fully self-hosted deployment sends no analytics off the operator's infrastructure.
-- **User story:** As a self-hoster, I collect my team's usage on my own server.
-- **Acceptance sketch:** Destination is a setting; with no destination set, events are kept locally only (the default we proceed with for Q-10).
-- **Edge cases:** Destination unreachable (bounded local queue; old events dropped, not grown without limit).
-- **Privacy:** Destination shown on the privacy page in the app.
+- **User story:** As a self-hoster, I collect my team's usage on my own server, or send none at all.
+- **Acceptance sketch:** The intake URL is a setting (`default`, own URL, or `off`); events are batched, queued offline and retried; the only identifier is a resettable install id.
+- **Edge cases:** Intake unreachable or not yet available (bounded local queue; old events dropped, not grown without limit).
+- **Privacy:** The intake is shown on the privacy page and in the data-flow view in the app.
 
 ### VA-OBS-03 Usage analytics visible to the user
 
 - **What:** An in-app page showing the user's own usage: meetings joined, time in calls, speaking time, interruptions, provider kinds used, failures and latency trends.
 - **Why:** Owner constraint; neither reference product offers it.
 - **User story:** As a user, I see how much my agent talked this week and how fast it responded.
-- **Acceptance sketch:** Works with analytics off (computed locally); shows exactly the events that would be (or were) sent when on.
+- **Acceptance sketch:** Works with analytics off (computed locally from SQLite usage history plus hourly rollups of the Prometheus metrics, kept 30 days by default (owner, Q-10)); shows exactly the events that would be (or were) sent when on; history can be exported and deleted on demand.
 - **Edge cases:** Several users on one shared backend (each sees their own; admins see aggregates, per spec).
 - **Privacy:** The page doubles as the transparency view: what you see is what is sent.
 
