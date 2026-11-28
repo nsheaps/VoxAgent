@@ -3,7 +3,7 @@
 Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | `superseded` | `rejected`. Records of type **notification** tell the owner that a milestone is reached and ask for optional review; they never block work.
 
 - Template: [template.md](template.md)
-- Owner questions: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md)
+- Owner questions: [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) (the index); one file per question in [questions/](questions/)
 
 | ID                                          | Title                                   | Type         | Status   |
 | :------------------------------------------ | :-------------------------------------- | :----------- | :------- |
