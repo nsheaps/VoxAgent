@@ -255,13 +255,20 @@ Default disclosure template: `Hi, I'm {agentName}, an AI agent for {operatorName
 - **AC2** A copied data directory, without the master key, contains none of the seeded content or secrets (byte scan).
 - **AC3** The doctor reports where the master key comes from and warns when it is on the same disk as the data.
 
+### VA-PRIV-07 Inbound-call allowlists (v1)
+
+Needed by inbound calls and direct conversations (meeting join spec `VA-JOIN-07`, `VA-JOIN-23`), which Q-8 and Q-17 moved to v1. Keypad passcodes for phone calls stay later with `VA-JOIN-08`.
+
+- **AC1** Each agent has one allowlist per platform (platform user ids or E.164 numbers), stored as secrets; it is set only by the operator through the UI or an operator API key, never by the agent: the agent's tools have no way to read or change it, and an attempt with the agent token is rejected (HTTP 403).
+- **AC2** An empty allowlist answers nobody; inbound answering is also off until `join.inbound.enabled` is set for that agent and platform.
+- **AC3** Declined callers are logged with a hashed id and the platform only; no audio is captured before a call is accepted.
+
 ## 8. Later (not specified)
 
-| ID         | Feature                               | Prerequisite                                |
-| :--------- | :------------------------------------ | :------------------------------------------ |
-| VA-OBS-08  | Example dashboards for the metrics    | Metric names stable after the MVP.          |
-| VA-PRIV-07 | Inbound-call allowlists and passcodes | Inbound calls (`VA-JOIN-07`, `VA-JOIN-08`). |
-| VA-PRIV-08 | Enterprise SSO and SCIM               | Multi-user backends.                        |
+| ID         | Feature                            | Prerequisite                       |
+| :--------- | :--------------------------------- | :--------------------------------- |
+| VA-OBS-08  | Example dashboards for the metrics | Metric names stable after the MVP. |
+| VA-PRIV-08 | Enterprise SSO and SCIM            | Multi-user backends.               |
 
 ## 9. Assumptions on open questions
 
@@ -290,5 +297,5 @@ Default disclosure template: `Hi, I'm {agentName}, an AI agent for {operatorName
 | VA-PRIV-04 | MVP   | §5, §6     |
 | VA-PRIV-05 | v1    | §7         |
 | VA-PRIV-06 | v1    | §7         |
-| VA-PRIV-07 | later | §8         |
+| VA-PRIV-07 | v1    | §7         |
 | VA-PRIV-08 | later | §8         |

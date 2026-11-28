@@ -128,13 +128,18 @@ Three kinds of data are kept apart throughout:
 - **Why:** Planned but not shipped in Vexa ([VX §13][vx-gaps]).
 - **Acceptance sketch:** A copied data directory without the key reveals no content.
 
+### VA-PRIV-07 Inbound-call allowlists, set only by the user
+
+- **What:** Who may call the agent (or start a direct conversation with it) is an allowlist per agent and platform that only the operator sets, never the agent.
+- **Why:** Inbound calls and direct conversations moved to v1 with the owner's answers to Q-8 and Q-17; upstream makes allowlists settings-only, never API-changeable ([VC §2.10][vc-safety]).
+- **Acceptance sketch:** An empty allowlist answers nobody; the agent cannot read or change it; declined callers are logged with a hashed id only. Keypad passcodes for phone calls stay later with VA-JOIN-08.
+
 ## Later
 
-| ID         | Feature                                                     | Note                                                                                                                        |
-| :--------- | :---------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| VA-OBS-08  | Example dashboards for the metrics                          | Once metric names settle.                                                                                                   |
-| VA-PRIV-07 | Inbound-call allowlists and passcodes, set only by the user | Ships with inbound calls (VA-JOIN-07, 08); upstream makes them settings-only, never API-changeable ([VC §2.10][vc-safety]). |
-| VA-PRIV-08 | Enterprise SSO and SCIM                                     | Planned in Vexa ([VX §11][vx-road]); for shared remote backends.                                                            |
+| ID         | Feature                            | Note                                                             |
+| :--------- | :--------------------------------- | :--------------------------------------------------------------- |
+| VA-OBS-08  | Example dashboards for the metrics | Once metric names settle.                                        |
+| VA-PRIV-08 | Enterprise SSO and SCIM            | Planned in Vexa ([VX §11][vx-road]); for shared remote backends. |
 
 [vc-safety]: ../../research/vibe-conferencing-feature-inventory.md#210-permissions-and-safety
 [vc-analytics]: ../../research/vibe-conferencing-feature-inventory.md#215-analytics

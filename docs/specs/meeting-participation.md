@@ -150,7 +150,7 @@ flowchart TD
 
 ### VA-PART-01 Modes: active, passive, silent (MVP)
 
-- **AC1** Each session has a mode, initially the agent's `defaultMode`. It can be changed by the `set_mode` tool, the UI, or the API; the agent changes it when a participant asks (through the tool; VoxAgent does not parse mode requests from speech itself).
+- **AC1** Each session has a mode, initially the agent's `defaultMode` (a direct conversation starts in `join.direct.initialMode` instead, meeting join spec `VA-JOIN-23`, v1). It can be changed by the `set_mode` tool, the UI, or the API; the agent changes it when a participant asks (through the tool; VoxAgent does not parse mode requests from speech itself).
 - **AC2** Wake rules follow §4: `forAgent` on input items matches the diagram for every mode in a table-driven test.
 - **AC3** In `silent` mode `speak` returns `denied` with reason `silent_mode`; in `passive` mode `speak` is allowed only within 60 s after the last item that named the agent, otherwise `denied` with reason `passive_mode` (urgent speech included).
 - **AC4** Every mode change is logged with who changed it and announced in meeting chat when the agent has `chat_send` and the platform supports chat ("Switched to passive: I'll speak when named."); the UI shows the mode at all times. From v1 the avatar also shows it (`VA-PART-10`).

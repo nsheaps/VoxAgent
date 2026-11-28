@@ -24,3 +24,4 @@ Option 2. An adapter pack is a versioned JSON document per platform (selectors, 
 - Changes that need new code (a new join step) still need a release; data-only changes (renamed buttons, moved menus) do not.
 - The project needs a pack signing key and a publishing channel; until they exist, packs ship inside releases only.
 - The pack schema becomes a contract in the meeting join spec.
+- Note (2026-11-28, [decision 0016](0016-platform-order-and-attach-modes.md)): after Q-8 some v1 adapters (Discord, WhatsApp Business, Telegram) use platform APIs instead of a browser. Their packs carry only timeouts and flags; protocol changes need a release. Telephony adapters (phone, SIP, later) have no selectors either; dial plans stay operator settings, never pack data.

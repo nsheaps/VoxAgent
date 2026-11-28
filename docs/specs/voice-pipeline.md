@@ -417,11 +417,11 @@ Remote provider budgets are published from measurements, not promised. Reference
 
 ## 9. Assumptions on open questions
 
-| Q    | Assumption in this spec                                                                                   |
-| :--- | :-------------------------------------------------------------------------------------------------------- |
-| Q-17 | Only meeting audio is captured; the laptop's own microphone is not a hearing source in MVP or v1.         |
-| Q-20 | Local models are downloaded only after explicit opt-in, so the fresh-install defaults in §7 use no model. |
-| Q-21 | Windows is out of scope; "machine provider" means macOS and Linux only.                                   |
+| Q    | Assumption in this spec                                                                                                                                                                                                                     |
+| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Q-17 | Answered 2026-11-28: only meeting audio is captured; the laptop's own microphone is not a hearing source in MVP or v1. Platform-hosted direct conversations (meeting join spec `VA-JOIN-23`, v1) are heard the same way, from the platform. |
+| Q-20 | Local models are downloaded only after explicit opt-in, so the fresh-install defaults in §7 use no model.                                                                                                                                   |
+| Q-21 | Windows is out of scope; "machine provider" means macOS and Linux only.                                                                                                                                                                     |
 
 ## 10. Verification
 
