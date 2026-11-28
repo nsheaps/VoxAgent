@@ -190,7 +190,7 @@ Wizard progress (`SetupState`) is service state, not a setting; it is reset by "
 - **AC3** The harness step runs the same code as `voxagent setup <harness>` (`VA-AGENT-07`), including its preview and confirmation; it lists the harnesses supported in this release and the `generic` option (`VA-AGENT-05`).
 - **AC4** The voice step chooses the hearing source and the STT and TTS providers (voice spec §7); provider keys are entered as secrets and never shown again (`VA-AGENT-18`).
 - **AC5** On macOS the permissions step lists each permission the native app needs with its current state and a button that opens the matching System Settings pane; the state refreshes when the window regains focus. Which permissions apply depends on spike S2. On Linux it reports the tray host state (`VA-DEPLOY-05.AC3`). It is `not_applicable` elsewhere.
-- **AC6** The analytics step shows the current value of `analytics.enabled`, its source (default, edition, `DO_NOT_TRACK`) and whether a destination is set (Q-10), with a link to the event catalogue; it changes the setting only when the user acts (`VA-OBS-01.AC1`).
+- **AC6** The analytics step shows the current value of `analytics.enabled`, its source (default, operator, `DO_NOT_TRACK`, egress mode) and the intake it exports to (`VA-OBS-02`), with a link to the event catalogue; it changes the setting only when the user acts (`VA-OBS-01.AC1`).
 - **AC7** The last step runs the self-test. The wizard ends either with every stage `pass` or `skipped`, or with a list of each failed stage, its fix and its troubleshooting link (§4.3); the user may retry or finish anyway, and a finished-with-failures wizard says so in Settings until the self-test passes.
 - **AC8** On success the wizard offers "Join a meeting now" (a meeting link field) and links the quickstart for the chosen harness.
 - **AC9** Usability testing before each minor release measures the time from first launch to a passing self-test on a clean machine with local providers; the target is a median under 10 minutes (Q-36). Results are recorded in the release notes, not in analytics.
@@ -305,16 +305,16 @@ The v1 additions to MVP requirements are the Kubernetes deployment guide (`VA-DO
 
 ## 10. Assumptions on open questions
 
-| Q    | Assumption in this spec                                                                                                                                          |
-| :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q-6  | Answered: Claude Code first; OpenCode, Codex and Hermes are also MVP, so all four get MVP quickstarts, plus the generic MCP or HTTP client.                      |
-| Q-10 | The wizard's analytics step shows that events stay local until a destination is set.                                                                             |
-| Q-15 | Answered. Deployment guides describe login start on macOS (daemon mode at boot from v1) and login start (optional boot with lingering) on Linux.                 |
-| Q-31 | Real-platform walk-throughs of the quickstarts use the owner's or a tester's own accounts until project test accounts exist.                                     |
-| Q-34 | The service does not bundle the docs; help links go to `docs.baseUrl`, which an air-gapped operator can point at their own mirror of the built site.             |
-| Q-35 | The privacy page's consent section and the platform terms page are written by the project from primary sources, marked "not legal advice", with no legal review. |
-| Q-36 | Target: median under 10 minutes from first launch to a passing self-test with local providers.                                                                   |
-| Q-37 | One unversioned site built from `main`; pages about unbuilt behaviour are marked draft.                                                                          |
+| Q    | Assumption in this spec                                                                                                                                                       |
+| :--- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q-6  | Answered: Claude Code first; OpenCode, Codex and Hermes are also MVP, so all four get MVP quickstarts, plus the generic MCP or HTTP client.                                   |
+| Q-10 | Answered: the wizard's analytics step names the intake events go to (VoxAgent's by default, or the operator's) and satisfies the first-export notice (analytics spec §3.4.6). |
+| Q-15 | Answered. Deployment guides describe login start on macOS (daemon mode at boot from v1) and login start (optional boot with lingering) on Linux.                              |
+| Q-31 | Real-platform walk-throughs of the quickstarts use the owner's or a tester's own accounts until project test accounts exist.                                                  |
+| Q-34 | The service does not bundle the docs; help links go to `docs.baseUrl`, which an air-gapped operator can point at their own mirror of the built site.                          |
+| Q-35 | The privacy page's consent section and the platform terms page are written by the project from primary sources, marked "not legal advice", with no legal review.              |
+| Q-36 | Target: median under 10 minutes from first launch to a passing self-test with local providers.                                                                                |
+| Q-37 | One unversioned site built from `main`; pages about unbuilt behaviour are marked draft.                                                                                       |
 
 ## 11. Traceability
 
