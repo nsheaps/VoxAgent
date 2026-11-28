@@ -261,14 +261,14 @@ The self-test uses only synthetic audio shipped with VoxAgent, never recorded me
 
 ## 9. Assumptions on open questions
 
-| Q    | Assumption in this spec                                                                                                                           |
-| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Q-5  | MVP includes the native service, tray and thin UI on macOS and Linux, plus the container and Compose; Kubernetes is v1.                           |
-| Q-13 | VoxAgent ships its own service and web UI.                                                                                                        |
-| Q-15 | macOS starts the service at login (per-user LaunchAgent); Linux at login, or at boot with lingering enabled.                                      |
-| Q-16 | Answered 2026-11-28: the tray and desktop window are a Tauri 2 app with a small Rust layer (decision 0003); nothing in this spec depends on Rust. |
-| Q-17 | Meeting audio only; the native app does not capture the laptop microphone.                                                                        |
-| Q-21 | Windows is out of scope.                                                                                                                          |
+| Q    | Assumption in this spec                                                                                                                                                                                     |
+| :--- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q-5  | MVP includes the native service, tray and thin UI on macOS and Linux, plus the container and Compose; Kubernetes is v1.                                                                                     |
+| Q-13 | VoxAgent ships its own service and web UI.                                                                                                                                                                  |
+| Q-15 | macOS starts the service at login (per-user LaunchAgent); Linux at login, or at boot with lingering enabled.                                                                                                |
+| Q-16 | Answered 2026-11-28: the tray and desktop window are a Tauri 2 app with a small Rust layer (decision 0003); nothing in this spec depends on Rust.                                                           |
+| Q-17 | Answered 2026-11-28: meeting audio only; the native app does not capture the laptop microphone. Direct conversations on Slack and Discord (`VA-JOIN-23`, v1) come through the platform, not the microphone. |
+| Q-21 | Windows is out of scope.                                                                                                                                                                                    |
 
 ## 10. Traceability
 
