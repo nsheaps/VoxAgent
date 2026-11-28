@@ -56,6 +56,7 @@ mise run build               # nx run-many -t build
 mise run check:pins          # exact pins for mise tools and package.json dependencies
 mise run security            # gitleaks (history + tree) and osv-scanner (bun.lock); needs network for api.osv.dev
 mise run format              # prettier --write .
+mise run docs:dev            # docs site with live reload (apps/docs); `mise run build` builds and link-checks it
 mise exec -- bun run test:unit packages/protocol   # a subset while doing TDD
 ```
 
@@ -65,9 +66,10 @@ Without mise (see Claude Code web notes) run the same scripts through bun: `bun 
 
 Each workspace has `nx.tags` in its `package.json`, a reference page at `docs/reference/<workspace dir>.md`, and exact-pinned dependencies. All code is GPL-3.0-only (the repository licence).
 
-| Package              | Path                 | Tags                            | Purpose                                              |
-| :------------------- | :------------------- | :------------------------------ | :--------------------------------------------------- |
-| `@voxagent/protocol` | `packages/protocol/` | `scope:shared`, `platform:none` | Placeholder wire-protocol package (version helpers). |
+| Package              | Path                 | Tags                            | Purpose                                                               |
+| :------------------- | :------------------- | :------------------------------ | :-------------------------------------------------------------------- |
+| `@voxagent/protocol` | `packages/protocol/` | `scope:shared`, `platform:none` | Placeholder wire-protocol package (version helpers).                  |
+| `@voxagent/docs`     | `apps/docs/`         | `scope:docs`, `platform:web`    | Astro Starlight site rendered from `docs/`; the build link-checks it. |
 
 ## CI
 
