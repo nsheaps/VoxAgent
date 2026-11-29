@@ -13,7 +13,7 @@ VoxAgent lets AI agents (Claude Code, OpenCode, Codex, Hermes, …) join and tak
 - **Tasks map to GitHub issues.** Every task has an issue; PRs reference them (`Closes #N`).
 - **Subagents first, right model per job.** See [docs/process/model-matrix.md](docs/process/model-matrix.md). Parallelize independent work; use `Explore` and `Plan` agents often.
 - **Repo-agnostic AI tooling does not live here.** It is built as plugins in `nsheaps/ai-mktpl`.
-- **Privacy:** analytics is a toggle (default ON for non-enterprise); off means no analytics egress; with every provider local too, VoxAgent connects only to the meeting platform, and the harness reaches its own model provider (VA-DEPLOY-15). See [.claude/rules/privacy-analytics.md](.claude/rules/privacy-analytics.md).
+- **Privacy:** analytics is a toggle (wizard asks with ON preselected; unattended installs ON unless `VOXAGENT_ANALYTICS_ENABLED=false`; enterprise has no bearing); off means no analytics egress; with every provider local too, VoxAgent connects only to the meeting platform, and the harness reaches its own model provider (VA-DEPLOY-15). See [.claude/rules/privacy-analytics.md](.claude/rules/privacy-analytics.md).
 
 ## Product constraints (from owner)
 
