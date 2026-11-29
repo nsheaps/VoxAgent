@@ -139,7 +139,7 @@ Whether and how a VoxAgent agent tells meeting participants it is an AI is a set
 - **What stays even when it is off:** labels the meeting platform itself applies to the agent's participant; the recording announcement and indicator (v1), which has no off switch; the operator-side badge and audit entries; and the instruction to the agent to say it is an AI if a participant asks.
 - **Recording (v1):** recording starts only after the agent has announced it by voice and in chat, with an indicator for the whole recording. VoxAgent does not detect a participant's objection by itself; the agent can be told to stop and the operator can stop it at any time.
 
-The project does not decide whether those measures satisfy any law for your meetings. That is the operator's responsibility (section 8; the Terms of Use, `docs/legal/terms-of-use.md`, repeat it).
+The project does not decide whether those measures satisfy any law for your meetings. That is the operator's responsibility (section 8; the [Terms of Use](terms-of-use.md) repeat it).
 
 ## 8. What operators control and must tell their users
 

@@ -5,7 +5,7 @@
 
 Version: 0.1, last updated: 2026-11-29
 
-How to use it: copy this file, fill in each section from your actual configuration (the in-app privacy page and data-flow view show most of it), and publish it where the people affected can read it. The [VoxAgent Privacy Policy](privacy-policy.md) covers only the project's own services; it does not cover your deployment.
+How to use it: copy this file, fill in each section from your actual configuration (the in-app privacy page and data-flow view show most of it), and publish it where the people affected can read it. The [VoxAgent Privacy Policy](privacy-policy.md) covers only the project's own services; it does not cover your deployment. The [Terms of Use](terms-of-use.md) say what the project expects of operators.
 
 ## 1. Who we are
 
