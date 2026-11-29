@@ -13,7 +13,7 @@ Vibeconferencing's docs are a strength: honest "known rough edges", draft labels
 - **User story:** As a new user, I go from install to a working agent in a few minutes without reading docs.
 - **Acceptance sketch:** Each step can be skipped and revisited; the wizard ends with a passing self-test (VA-DEPLOY-12) or a clear list of what is missing. Time to first successful test call is measured in usability testing.
 - **Edge cases:** Headless deployments (the web UI runs the wizard). Missing OS permissions on macOS (deep link to the right settings pane).
-- **Privacy:** The analytics step states the default and what is collected, with a link to the event catalogue (VA-OBS-04).
+- **Privacy:** The analytics step is a required choice with "turn on" preselected and "keep it off" available; it states what is collected and where it goes, with links to the event catalogue (VA-OBS-04) and the privacy policy.
 
 ### VA-DOCS-02 Doctor
 

@@ -4,7 +4,7 @@ What VoxAgent measures, who sees it, and how it treats the people in the call. I
 
 Owner rules ([.claude/rules/privacy-analytics.md](../../../.claude/rules/privacy-analytics.md)):
 
-- One setting disables all product analytics; default on for every deployment (owner, Q-11: an enterprise deployment, meaning one run as a service for many users, has the same default). Off means no analytics egress.
+- One setting disables all product analytics. The setup wizard asks, with "turn on" preselected and "keep it off" available; unattended installs (container, Compose, Kubernetes, headless service) default to on unless `VOXAGENT_ANALYTICS_ENABLED=false` (owner, 2026-11-29). "Enterprise", meaning a deployment run as a service for many users, has no bearing on it (owner, Q-11). Off means no analytics egress.
 - Zero egress (analytics off, every provider local): VoxAgent connects only to the meeting platform, plus any providers self-hosted on the operator's own hosts; the harness still reaches its own model provider, which VoxAgent does not control (VA-DEPLOY-15).
 - Users see their own usage analytics in the app. Prometheus `/metrics` is separate, local, and never pushed anywhere by default.
 - Transcripts, audio and secrets never go into analytics events. Every event is documented in the spec.
@@ -23,10 +23,10 @@ Three kinds of data are kept apart throughout:
 
 ### VA-OBS-01 One analytics switch
 
-- **What:** A single setting turns all product analytics on or off. Default on for every deployment.
-- **Why:** Owner constraint. Whether a deployment is an enterprise one has no bearing on the default (owner, Q-11).
+- **What:** A single setting turns all product analytics on or off. The setup wizard asks explicitly, with "turn on" preselected; unattended installs default to on, and `VOXAGENT_ANALYTICS_ENABLED=false` turns it off. Every unattended-install example shows that variable.
+- **Why:** Owner constraint (owner, 2026-11-29, refining Q-11). Whether a deployment is an enterprise one has no bearing on the setting (owner, Q-11).
 - **User story:** As a user, I turn analytics off in one place and know nothing more is sent.
-- **Acceptance sketch:** The switch is in the setup wizard (VA-DOCS-01) and settings; turning it off stops event sending immediately and discards queued events not yet sent; the state is shown in the UI.
+- **Acceptance sketch:** The switch is a required step of the setup wizard (VA-DOCS-01) and in settings; the choice is logged with its source and time; turning it off stops event sending immediately and discards queued events not yet sent; the state and its source are shown in the UI; a docs lint check fails when an unattended-install example omits the variable.
 - **Edge cases:** Changing the setting while offline.
 - **Privacy:** Off means zero analytics egress, verified by VA-DEPLOY-15.
 
