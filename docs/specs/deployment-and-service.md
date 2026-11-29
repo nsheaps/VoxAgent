@@ -58,6 +58,7 @@ Rules:
 | Listen address | `127.0.0.1:7316`                                     | `127.0.0.1:7316`                                                                    | `127.0.0.1:7316`                        | `0.0.0.0:7316`                       |
 
 - Every setting can also be given as an environment variable `VOXAGENT_<SECTION>_<KEY>` (for example `VOXAGENT_SERVER_PORT`); the environment wins over the file.
+- Every unattended-install artefact this spec ships (the `docker run` example, `compose.yaml`, the Helm chart, the systemd unit, the launchd plists, the brew formula's `service do` block, any install script) sets `VOXAGENT_ANALYTICS_ENABLED` near the top with a statement of what is sent and where ([analytics spec §2.1.5](analytics-metrics-privacy.md#215-unattended-install-examples-and-docs), `VA-OBS-01.AC10`); unattended installs start with analytics on unless it is `false`.
 - The container listens on all interfaces inside its network namespace, so it requires API keys for any request that is not from the loopback interface (agent harness spec §9.1). The operator token is never printed to logs; `voxagentd token show` prints it on request.
 - The data directory holds a schema version; the service refuses to start on a newer schema than it knows, with a message naming the needed version.
 
@@ -264,7 +265,7 @@ Agent mode (§3.4) is the default and the only mode in the MVP; daemon mode is `
 ### VA-DEPLOY-01 Single container image (MVP)
 
 - **AC1** One image, `ghcr.io/nsheaps/voxagent:<version>`, runs `voxagentd serve` as a non-root user, with `/data` as its only writable volume and port 7316.
-- **AC2** `docker run -v voxagent-data:/data -p 127.0.0.1:7316:7316 --shm-size=1g ghcr.io/nsheaps/voxagent:<version>` gives a working deployment; the scripted call (agent harness spec §13) passes against it.
+- **AC2** `docker run -e VOXAGENT_ANALYTICS_ENABLED=true -v voxagent-data:/data -p 127.0.0.1:7316:7316 --shm-size=1g ghcr.io/nsheaps/voxagent:<version>` (set the variable to `false` to turn analytics off, analytics spec §2.1.5) gives a working deployment; the scripted call (agent harness spec §13) passes against it.
 - **AC3** The image declares a `HEALTHCHECK` that calls `/health`.
 - **AC4** The image contains the browser runtime and the machine-equivalent TTS used for headless Linux, and no speech models; models are downloaded on opt-in into `/data/models` (Q-20).
 - **AC5** Several sessions run at once (`VA-DEPLOY-10`).

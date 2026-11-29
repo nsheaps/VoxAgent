@@ -23,3 +23,4 @@ Numbered, immutable-ish records of choices. Status: `proposed` → `accepted` | 
 | [0015](0015-workspace-map.md)                   | Workspace map                           | decision     | proposed                                    |
 | [0016](0016-platform-order-and-attach-modes.md) | Platform order and attach modes         | decision     | proposed                                    |
 | [0017](0017-configurable-ai-disclosure.md)      | Configurable AI disclosure              | decision     | accepted                                    |
+| [0018](0018-analytics-default-and-opt-out.md)   | Analytics default and opt-out           | decision     | accepted                                    |

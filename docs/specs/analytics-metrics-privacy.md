@@ -4,9 +4,9 @@
 - Area: `VA-OBS`, `VA-PRIV` ([feature doc](../product/features/analytics-metrics-privacy.md), matrix: [OBS](../product/feature-matrix.md#obs-analytics-and-metrics), [PRIV](../product/feature-matrix.md#priv-privacy-and-consent))
 - Related decisions: [0008 observability and analytics](../decisions/0008-observability-and-analytics.md), [0012 encryption key management](../decisions/0012-encryption-key-management.md), [0014 service state store](../decisions/0014-service-state-store.md) (all `proposed`)
 - Owner rule: [privacy-analytics.md](../../.claude/rules/privacy-analytics.md)
-- Depends on: [voice pipeline](voice-pipeline.md), [agent harness and tools](agent-harness-and-tools.md), [meeting join](meeting-join-and-platforms.md), [participation](meeting-participation.md), [deployment](deployment-and-service.md) specs
-- Owner questions this spec depends on: Q-28, Q-35, [Q-60](../decisions/questions/Q-60-analytics-intake-service.md) (see [Assumptions](#9-assumptions-on-open-questions)); answered: Q-9 (2026-11-28, [§5.1](#51-ai-disclosure-setting-va-priv-01-q-9)), Q-10 and Q-11 (2026-11-28, applied in §1.1, §3.4 and §3.5)
-- Related decision: [0017 configurable AI disclosure](../decisions/0017-configurable-ai-disclosure.md)
+- Depends on: [voice pipeline](voice-pipeline.md), [agent harness and tools](agent-harness-and-tools.md), [meeting join](meeting-join-and-platforms.md), [participation](meeting-participation.md), [deployment](deployment-and-service.md) specs; the [legal documents spec](legal-documents.md) defines the privacy policy the wizard links and its wording rules (`VA-PRIV-10`)
+- Owner questions this spec depends on: Q-28, Q-35, [Q-60](../decisions/questions/Q-60-analytics-intake-service.md) (see [Assumptions](#9-assumptions-on-open-questions)); answered: Q-9 (2026-11-28, [§5.1](#51-ai-disclosure-setting-va-priv-01-q-9)), Q-10 and Q-11 (2026-11-28, applied in §1.1, §3.4 and §3.5); the owner refined the analytics default on 2026-11-29 ([§2.1](#21-choosing-the-setting-va-obs-01))
+- Related decisions: [0017 configurable AI disclosure](../decisions/0017-configurable-ai-disclosure.md), [0018 analytics default and opt-out](../decisions/0018-analytics-default-and-opt-out.md)
 
 What VoxAgent measures, who sees it, and how it treats the people in the call: the analytics switch, the intake contract for software usage analytics, the local usage store behind the in-app usage page, the event catalogue, Prometheus metrics, per-call logs, AI disclosure, data-flow visibility, deletion, and (v1) recording consent, retention and encryption at rest.
 
@@ -52,20 +52,147 @@ flowchart LR
 - **Software usage analytics:** the catalogue events of §3, sent to an intake (§3.4). Also called product analytics.
 - **Usage history:** what the in-app usage page shows, computed from the local usage store (§3.5).
 - **Enterprise deployment:** a deployment run as a service for many users, as opposed to one person's own install. It is descriptive only: it does not change any analytics default or setting (Q-11). Multi-user behaviour is gated by Q-28 and `VA-PRIV-08`.
+- **Attended install:** an install where the desktop app registered the service (macOS app, Linux app package), so the setup wizard opens at first launch (`VA-DOCS-01`).
+- **Unattended install:** every other start, where no wizard runs before the service does: the container, Docker Compose, Kubernetes, a config-file-only install, and a native service started without the desktop app (`brew services`, `voxagentd service install`, a systemd unit or launchd plist written by hand or by an install script). How the service tells the two apart is assumption A4.
 - **Intake:** an HTTPS endpoint that accepts analytics batches under the contract of §3.4. By default VoxAgent operates it; the backing service is [Q-60](../decisions/questions/Q-60-analytics-intake-service.md).
 
 ## 2. Analytics settings
 
-| Key                   | Default                       | Notes                                                                                                                                                            |
-| :-------------------- | :---------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `analytics.enabled`   | `true` for every deployment   | The single switch (`VA-OBS-01`). No edition, licence or user count changes the default (Q-11).                                                                   |
-| `analytics.intakeUrl` | `default`                     | `default` (the VoxAgent-operated intake compiled into the build; none until Q-60 is answered), an `https://` URL (the operator's own intake), or `off` (§3.4.1). |
-| `analytics.intakeKey` | unset                         | Secret. Sent as a bearer token only to an operator-set intake that requires one. Never used with `default`.                                                      |
-| `analytics.installId` | random UUID v4 at first start | Resettable; the only identifier in events (§3.4.5).                                                                                                              |
-| `analytics.queueMax`  | 10000 events                  | Outbox bound. Oldest events dropped first when the intake is unreachable or missing.                                                                             |
-| `usage.retentionDays` | 30                            | Days of usage history kept in SQLite (§3.5.3). Integer from 1 to 365 (assumption A1).                                                                            |
+| Key                   | Default                       | Notes                                                                                                                                                                                          |
+| :-------------------- | :---------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `analytics.enabled`   | `true` (§2.1)                 | The single switch (`VA-OBS-01`). The wizard asks, with "on" preselected; unattended installs start on. Env `VOXAGENT_ANALYTICS_ENABLED`. Not changed by edition, licence or user count (Q-11). |
+| `analytics.intakeUrl` | `default`                     | `default` (the VoxAgent-operated intake compiled into the build; none until Q-60 is answered), an `https://` URL (the operator's own intake), or `off` (§3.4.1).                               |
+| `analytics.intakeKey` | unset                         | Secret. Sent as a bearer token only to an operator-set intake that requires one. Never used with `default`.                                                                                    |
+| `analytics.installId` | random UUID v4 at first start | Resettable; the only identifier in events (§3.4.5).                                                                                                                                            |
+| `analytics.queueMax`  | 10000 events                  | Outbox bound. Oldest events dropped first when the intake is unreachable or missing.                                                                                                           |
+| `usage.retentionDays` | 30                            | Days of usage history kept in SQLite (§3.5.3). Integer from 1 to 365 (assumption A1).                                                                                                          |
 
 `DO_NOT_TRACK=1` in the service's environment forces `analytics.enabled` to `false` and shows that in the UI; it can only turn analytics off. Egress mode `zero` (deployment spec) disables the exporter whatever the switch says. None of these settings affect the local usage store or the usage page.
+
+### 2.1 Choosing the setting (`VA-OBS-01`)
+
+The owner decided on 2026-11-29, refining the Q-11 answer ([decision 0018](../decisions/0018-analytics-default-and-opt-out.md)):
+
+- The setup wizard shows the analytics question explicitly, with "turn on" preselected and "keep it off" available.
+- Unattended installs (no wizard: container, Compose, Kubernetes, config-file-only, headless service start) default to on unless an environment variable turns analytics off, and that variable is called out in the docs and in the example for every unattended install.
+- "Enterprise" has no bearing on the setting (Q-11); it is descriptive only (§1.1).
+- Unchanged: `DO_NOT_TRACK`, zero egress, the `analytics.intakeUrl` semantics (no default intake until Q-60, so MVP builds queue events locally and send nothing), and no transcripts, audio or secrets in events.
+
+#### 2.1.1 The wizard step
+
+The analytics step of the setup wizard (`VA-DOCS-01`, step 4) is a required step:
+
+1. It shows two choices with equal visual weight, **Turn on usage analytics** (preselected) and **Keep it off**, and a Continue button (as [legal documents spec](legal-documents.md) `VA-PRIV-10.AC3`). It has no Skip. Pressing Continue records the selected choice with source `wizard`; the wizard cannot set `setup.completedAt` until this step is `done` (assumption A3).
+2. Its text states, in plain words: what is sent (the catalogue events of §3.2: platforms, harnesses, provider kinds, session outcomes, latency, failure codes); what is never sent (audio, transcripts, chat, names, meeting links, prompts, secrets); the only identifier (a random install id that can be reset, §3.4.5); where it goes (the intake's host name, "VoxAgent analytics intake" for `default`, or, in a build without a compiled-in intake, "nowhere yet: this build has no intake, so events stay on this machine"); and that the choice can be changed at any time in Settings → Privacy.
+3. It links the event catalogue (`reference/analytics-events.md`, `VA-OBS-04`) and the [privacy policy](../legal/privacy-policy.md), using `docs.baseUrl`. The policy and its wording rules belong to the legal documents spec (`VA-PRIV-10.AC1`, `AC2`); this spec only requires the link. The text never calls the preselection consent or says the user agreed (`VA-PRIV-10.AC4`).
+4. When `VOXAGENT_ANALYTICS_ENABLED`, `analytics.enabled` in `config.yaml`, `DO_NOT_TRACK` or egress mode `zero` already decides the outcome, the step shows the effective value and its source read-only, with the way to change it (for example "set by `VOXAGENT_ANALYTICS_ENABLED` in the service environment"), and Continue marks it `done` without recording a new choice.
+5. The wording shown is versioned: each change to the step's text gets a new `noticeVersion` string, kept with the choice (§2.1.4).
+
+Proposed copy (the UI work may refine it; the content of rule 2 is the requirement):
+
+> **Usage analytics**
+>
+> VoxAgent can send software usage analytics: which platforms, harnesses and provider kinds you use, how sessions end, and how fast the agent responds. They are tied only to a random install id you can reset. They never include audio, transcripts, chat, names, meeting links or secrets. They go to {intake}. [See every event] · [Privacy policy]
+>
+> (•) Turn on usage analytics
+> ( ) Keep it off
+>
+> You can change this at any time in Settings → Privacy.
+
+#### 2.1.2 Unattended installs
+
+- With no choice recorded and no environment or config value, an unattended install records `analytics.enabled = true` with source `default-unattended` at first start.
+- On every start where the effective source is `default-unattended`, the service logs one warning line that states that analytics is on by default, what is sent (catalogue events, no meeting content), where (the intake host, or "no intake in this build"), and how to turn it off (`VOXAGENT_ANALYTICS_ENABLED=false`), with links to the event catalogue and the privacy policy. This is the line `VA-PRIV-10.AC5` requires at first start, repeated on later starts while the default stands. The UI shows the same as a banner on the Privacy settings page until an operator confirms or changes the setting there (which records source `settings`).
+- An attended install before the wizard's analytics step is answered has no recorded choice; its effective value is `true` with status `pending`, and nothing is exported while `pending` (§3.4.6). Closing the wizard therefore leaves the default value on, as `VA-PRIV-10.AC3` says, but sends nothing until the step is answered or the switch is set.
+- If an operator later runs the wizard on an unattended install (headless targets use the web UI, `VA-DOCS-01.AC1`), the analytics step behaves as §2.1.1 and records source `wizard`.
+
+#### 2.1.3 The environment variable
+
+`VOXAGENT_ANALYTICS_ENABLED` follows the `VOXAGENT_<SECTION>_<KEY>` rule of the [deployment spec §3.1](deployment-and-service.md#31-configuration-and-data). It accepts `true` or `false`. Any other value stops the service at start with `invalid_setting` naming the variable, so a typo never leaves analytics silently on. Setting it to `false` is the documented opt-out for every unattended install.
+
+#### 2.1.4 Stored choice, precedence and logging
+
+```ts
+type AnalyticsChoiceSource = 'wizard' | 'settings' | 'env' | 'config' | 'default-unattended';
+
+interface AnalyticsChoice {
+  enabled: boolean;
+  source: AnalyticsChoiceSource; // 'settings' covers the settings page, PUT /v1/settings and the CLI after setup
+  at: string; // ISO 8601, when it was recorded
+  noticeVersion?: string; // wizard and settings only: the text version shown (§2.1.1 rule 5)
+  interaction?: 'accepted_preselected' | 'changed'; // wizard only: Continue on the preselected "on", or another choice
+}
+
+// GET /v1/analytics/state (operator only)
+interface AnalyticsState {
+  choice?: AnalyticsChoice; // absent while an attended install is pending
+  effective: {
+    enabled: boolean; // after DO_NOT_TRACK
+    exporting: boolean; // §3.4.1 conditions all hold
+    decidedBy: AnalyticsChoiceSource | 'do_not_track' | 'pending';
+    exportBlockedBy?: 'egress_zero' | 'intake_off' | 'no_intake_in_build' | 'pending' | 'paused';
+  };
+}
+
+// Entry in the privacy audit log of §5.1: GET /v1/audit?kind=analytics (operator only)
+interface AnalyticsAuditEntry {
+  kind: 'analytics_choice_recorded';
+  at: string;
+  old: boolean | null; // null for the first record
+  new: boolean;
+  source: AnalyticsChoiceSource | 'do_not_track';
+  surface: 'wizard' | 'settings_ui' | 'api' | 'cli' | 'environment' | 'config_file' | 'default';
+  noticeVersion?: string;
+  interaction?: 'accepted_preselected' | 'changed';
+}
+```
+
+Precedence, highest first. The highest level that is set decides `effective.enabled`:
+
+| Level | Source                        | Effect                                                                                             |
+| :---- | :---------------------------- | :------------------------------------------------------------------------------------------------- |
+| 1     | `DO_NOT_TRACK=1`              | Forces off; can only turn analytics off.                                                           |
+| 2     | `VOXAGENT_ANALYTICS_ENABLED`  | `true` or `false`; the environment wins over the file (deployment spec §3.1).                      |
+| 3     | `analytics.enabled` in config | `true` or `false`.                                                                                 |
+| 4     | Recorded choice               | `wizard` or `settings`, the most recent wins.                                                      |
+| 5     | Built-in default              | `true`: source `default-unattended` on an unattended install, status `pending` on an attended one. |
+
+Egress mode `zero` is not a level: it leaves the value as it is and stops the exporter (`exportBlockedBy: 'egress_zero'`). While level 1, 2 or 3 is set, changing the switch in the UI, API or CLI fails with `conflict` and a message naming the source.
+
+Logging. Every recorded choice, and every change of the effective value caused by levels 1 to 3 between starts, writes one `AnalyticsAuditEntry` to the operator audit log of §5.1, with `noticeVersion` and `interaction` where they apply. A restart with unchanged values writes nothing. The service log carries the same line at info level. Entries hold no meeting content and are not removed by usage deletion (`VA-OBS-03.AC8`).
+
+#### 2.1.5 Unattended install examples and docs
+
+Every unattended-install example and doc page shows the variable near the top, with a plain statement of what is sent and where:
+
+| Artefact                                         | Where the variable appears                                                                                                                           |
+| :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker run` examples                            | `-e VOXAGENT_ANALYTICS_ENABLED=true` on the line after `docker run`, with the statement as a comment or sentence directly above the block            |
+| `compose.yaml` (every profile)                   | Top-of-file comment, and `VOXAGENT_ANALYTICS_ENABLED: "true"` as the first entry of the `voxagent` service's `environment`                           |
+| Helm chart (v1)                                  | Top of `values.yaml`: comment and `analytics.enabled: true`, rendered to `VOXAGENT_ANALYTICS_ENABLED`; the chart README's install section repeats it |
+| Kubernetes manifests, if any are shipped         | First entry of the container's `env`, with the comment                                                                                               |
+| systemd unit                                     | Comment and `Environment=VOXAGENT_ANALYTICS_ENABLED=true` at the top of `[Service]`                                                                  |
+| launchd plists and the brew formula `service do` | First key of `EnvironmentVariables` (`environment_variables` in the formula), with the comment                                                       |
+| Install script                                   | Prints the statement before installing, honours `VOXAGENT_ANALYTICS_ENABLED` from its own environment and writes it into the unit it creates         |
+| Deployment guides (`VA-DOCS-05`)                 | A callout in "Install", before the first command, and a row in the generated settings table                                                          |
+
+The statement reads, adapted to the format: "Software usage analytics are on by default. VoxAgent sends catalogue events (no audio, transcripts, chat, names, meeting links or secrets) to {intake}; this build has no intake, so events stay on this machine. Set `VOXAGENT_ANALYTICS_ENABLED=false` to turn them off. Every event: {docs.baseUrl}reference/analytics-events/". The clause about the build is removed once a build carries an intake (Q-60).
+
+Examples set the variable explicitly to `true` so that the opt-out is one edit away. An install that copies an example therefore records source `env`, not `default-unattended` (assumption A7).
+
+#### 2.1.6 Docs lint check (`docs:check:analytics-optout`)
+
+A check, part of `mise run lint`, fails when an unattended-install example omits the variable. It is specified here and built with or before the first unattended-install artefact ([validation-first rule](../../.claude/rules/validation-first.md)):
+
+1. **What it scans.** (a) Shipped artefacts: every `compose*.yaml`, Helm `values.yaml`, Kubernetes manifest, systemd unit, launchd plist, brew formula and install script under the deploy and packaging folders the deployment work creates (the list of globs lives with the check). (b) Docs: every fenced code block in `docs/` that is marked `<!-- install-example: unattended -->`.
+2. **No silent escape.** A fenced block in `docs/` that contains `docker run`, `docker compose`, `helm install`, `helm upgrade`, `kubectl apply`, `systemctl`, `launchctl`, `brew services`, `voxagentd service install` or the image name `ghcr.io/nsheaps/voxagent`, and is not marked `<!-- install-example: unattended -->`, fails unless it is marked `<!-- install-example: none (<reason>) -->` (for example an upgrade or uninstall step that reuses an existing configuration).
+3. **The rule.** Each scanned file or block contains `VOXAGENT_ANALYTICS_ENABLED` (for Helm values, `analytics.enabled` plus the variable's name in the adjacent comment) uncommented, within its first 20 lines or before its first service or container definition, whichever comes first; and the file, or the page text directly above the block, contains the statement of §2.1.5, recognised by the link to `reference/analytics-events`.
+4. **Output.** Each failure names the file, line and missing part.
+5. **Proof.** Fixtures with passing and failing cases (missing variable, variable commented out, variable after the service definition, missing statement, unmarked install block) sit next to the check, and an integration test shows each failing case fails.
+
+#### 2.1.7 Consent: a hypothesis, not a legal conclusion
+
+A preselected consent control may not count as valid consent in some jurisdictions. For example, the European Data Protection Board's [Guidelines 05/2020 on consent](https://www.edpb.europa.eu/documents/215_en) say pre-ticked boxes do not constitute consent under the GDPR, following the CJEU's 2019 Planet49 ruling (case C-673/17). Whether that applies to VoxAgent's software usage analytics, which hold only a resettable install id and catalogue events, is not decided here; legal review of the privacy pages is owner question Q-35, extended for the policy and the wizard wording by [Q-63](../decisions/questions/Q-63-legal-entity-and-policy-review.md) (see also `VA-PRIV-10.AC4`). Because of that uncertainty, the spec makes the wizard text complete (§2.1.1 rule 2) and records `noticeVersion` and `interaction` with each choice (§2.1.4), so that what an operator saw and did can be shown later.
 
 ## 3. Event catalogue (`VA-OBS-04`)
 
@@ -174,7 +301,13 @@ interface IntakeSchemaInfo {
 
 #### 3.4.6 First-export notice
 
-Before the first export to an intake (and again when the intake URL changes), the operator must have seen the analytics step of the setup wizard or the settings page showing what will be sent, or have set `analytics.enabled` explicitly in configuration, environment or CLI (assumption A2). Until then events wait in the outbox.
+Before the first export to an intake (and again when the intake URL changes), one of these must hold (assumption A2):
+
+- the operator answered the wizard's analytics step or saw the settings page showing what will be sent (§2.1.1);
+- `analytics.enabled` was set explicitly in configuration, environment or CLI (§2.1.4 levels 2 to 4);
+- on an unattended install with source `default-unattended`, the start-up warning of §2.1.2 was logged in the current run (assumption A6).
+
+Until then events wait in the outbox. An attended install whose analytics step is `pending` never exports.
 
 ### 3.5 Local usage store
 
@@ -431,11 +564,16 @@ Rules:
 
 ### VA-OBS-01 One analytics switch (MVP)
 
-- **AC1** `analytics.enabled` is set in the setup wizard and in settings; the UI shows its current value and its source (default, operator, `DO_NOT_TRACK`, egress mode).
-- **AC2** The default is `true` for every deployment. A test installs with each supported target and with one and many configured users and finds the same default; no setting other than the switch, `DO_NOT_TRACK` and egress mode changes whether analytics is exported (Q-11).
+- **AC1** `analytics.enabled` is set in the setup wizard and in settings; the UI and `GET /v1/analytics/state` show the effective value, what decided it (§2.1.4: `wizard`, `settings`, `env`, `config`, `default-unattended`, `do_not_track` or `pending`) and, when export is blocked, why (including egress mode `zero`).
+- **AC2** Edition, licence and user count never change the setting (Q-11). A test starts each supported target with one and with many configured users and finds the same value and source in each case; no setting other than the switch (at the levels of §2.1.4), `DO_NOT_TRACK`, egress mode and `analytics.intakeUrl` changes whether analytics is exported.
 - **AC3** Turning it off stops the exporter within 1 s and deletes queued events that were not yet sent; the local usage page keeps working (`VA-OBS-03`).
 - **AC4** With analytics off, the egress harness (deployment spec §8) records no connection to any intake during a scripted call.
 - **AC5** Changing the setting while offline takes effect locally at once.
+- **AC6** Wizard step (§2.1.1), tested end to end against the web UI: the step shows "Turn on usage analytics" preselected and "Keep it off"; it has no Skip; the wizard cannot reach `completedAt` while it is not `done`; Continue without changing records `{ enabled: true, source: 'wizard', interaction: 'accepted_preselected' }`, choosing "Keep it off" records `{ enabled: false, source: 'wizard', interaction: 'changed' }`; the text contains each item of §2.1.1 rule 2, the link to the event catalogue and the link to the privacy policy, and both links resolve; with the environment variable, the config value, `DO_NOT_TRACK` or zero egress set, the step is read-only and names the source.
+- **AC7** Unattended default (§2.1.2): the container started with no analytics variable and no config value records `{ enabled: true, source: 'default-unattended' }` at first start, logs the warning of §2.1.2 on each start (checked in stdout: it names the intake or "no intake in this build" and `VOXAGENT_ANALYTICS_ENABLED=false`), and the Privacy settings page shows the banner until an operator confirms. An attended install whose wizard step is not answered exports nothing (reference intake records no request) and reports `decidedBy: 'pending'`.
+- **AC8** Environment variable and precedence (§2.1.3, §2.1.4): a table-driven test over `DO_NOT_TRACK` (unset, `1`), `VOXAGENT_ANALYTICS_ENABLED` (unset, `true`, `false`), the config value (unset, `true`, `false`), a recorded choice (none, on, off) and install kind (attended, unattended) checks `effective.enabled` and `decidedBy`; `VOXAGENT_ANALYTICS_ENABLED=yes` stops the service at start with `invalid_setting` naming the variable; while the variable or the config value is set, changing the switch through the UI, API and CLI fails with `conflict` naming the source.
+- **AC9** Logging (§2.1.4): each recorded choice, and each change caused by the environment, config or `DO_NOT_TRACK` between starts, writes exactly one `analytics_choice_recorded` audit entry with old and new value, source, time, surface, and (wizard and settings) `noticeVersion` and `interaction`; a restart with unchanged values writes none; deleting usage history (`VA-OBS-03.AC8`) leaves the entries.
+- **AC10** Unattended examples and docs (§2.1.5, §2.1.6): every shipped unattended-install artefact (Compose file, Helm values, Kubernetes manifests, systemd unit, launchd plists, brew formula, install script) and every deployment guide shows `VOXAGENT_ANALYTICS_ENABLED` near the top with the statement of what is sent and where; `docs:check:analytics-optout` passes on the repository and fails on each failing fixture of §2.1.6 rule 5; the container and Compose docs-test suites (`VA-DOCS-05.AC4`) run with `VOXAGENT_ANALYTICS_ENABLED=false` once and check that the service reports `decidedBy: 'env'` and `enabled: false`.
 
 ### VA-OBS-02 Analytics intake (MVP)
 
@@ -566,22 +704,27 @@ Needed by inbound calls and direct conversations (meeting join spec `VA-JOIN-07`
 
 ## 9. Assumptions on open questions
 
-| Q    | Assumption in this spec                                                                                                                                                                                                               |
-| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Q-9  | Answered 2026-11-28 ("can turn off ai warning"): on by default, off by an operator setting at three levels (§5.1).                                                                                                                    |
-| Q-10 | Answered 2026-11-28: software usage analytics go to a VoxAgent-operated intake (§3.4); the service behind it is undecided (Q-60). User and enterprise usage history is Prometheus plus SQLite with 30 days of history (§3.5).         |
-| Q-11 | Answered 2026-11-28: "Enterprise" does not affect whether analytics is on or off; it only describes a multi-user, service-style deployment (§1.1). The former `deployment.edition` setting and the edition-based default are removed. |
-| Q-28 | One operator per deployment; `owner_id` is stored so per-user views need no migration; admin per-user breakdowns are out of scope until answered.                                                                                     |
-| Q-35 | The privacy and platform terms pages that explain turning disclosure off are not reviewed by a lawyer and say so (§5.1 risk note).                                                                                                    |
-| Q-60 | Build against the intake contract; no vendor is wired in the MVP; with `default`, events wait in the bounded local queue and are never sent.                                                                                          |
-| A1   | Assumption: the owner said 30 days "for now", so retention is a setting (`usage.retentionDays`, 1 to 365, default 30) rather than a constant.                                                                                         |
-| A2   | Assumption: exporting by default still waits for the first-export notice (§3.4.6), so a headless install does not send before an operator has seen what is sent or set the switch explicitly.                                         |
+| Q    | Assumption in this spec                                                                                                                                                                                                                                                                                                                                                                                              |
+| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q-9  | Answered 2026-11-28 ("can turn off ai warning"): on by default, off by an operator setting at three levels (§5.1).                                                                                                                                                                                                                                                                                                   |
+| Q-10 | Answered 2026-11-28: software usage analytics go to a VoxAgent-operated intake (§3.4); the service behind it is undecided (Q-60). User and enterprise usage history is Prometheus plus SQLite with 30 days of history (§3.5).                                                                                                                                                                                        |
+| Q-11 | Answered 2026-11-28: "Enterprise" does not affect whether analytics is on or off; it only describes a multi-user, service-style deployment (§1.1). The former `deployment.edition` setting and the edition-based default are removed. Refined by the owner on 2026-11-29: the wizard asks with "on" preselected; unattended installs default to on, off by `VOXAGENT_ANALYTICS_ENABLED=false` (§2.1, decision 0018). |
+| Q-28 | One operator per deployment; `owner_id` is stored so per-user views need no migration; admin per-user breakdowns are out of scope until answered.                                                                                                                                                                                                                                                                    |
+| Q-35 | The privacy and platform terms pages that explain turning disclosure off are not reviewed by a lawyer and say so (§5.1 risk note).                                                                                                                                                                                                                                                                                   |
+| Q-60 | Build against the intake contract; no vendor is wired in the MVP; with `default`, events wait in the bounded local queue and are never sent.                                                                                                                                                                                                                                                                         |
+| A1   | Assumption: the owner said 30 days "for now", so retention is a setting (`usage.retentionDays`, 1 to 365, default 30) rather than a constant.                                                                                                                                                                                                                                                                        |
+| A2   | Assumption: exporting still waits for the first-export notice (§3.4.6). Revised 2026-11-29: on an unattended install the notice is the start-up warning (A6), so an unattended install can export without an operator having opened the UI, as the owner's "default to on" implies.                                                                                                                                  |
+| A3   | Assumption: "shows the question explicitly" means the analytics step is required: no Skip, and the wizard cannot finish until it is answered. This changes `VA-DOCS-01.AC2` (every step skippable) for this one step.                                                                                                                                                                                                |
+| A4   | Assumption: the service tells attended from unattended installs by a marker the desktop app writes when it registers the service (macOS app, Linux app package); every start without that marker is unattended. The deployment work defines the marker.                                                                                                                                                              |
+| A5   | Assumption: no existing installs (pre-code), so there is no upgrade path. If an install with a stored `analytics.enabled` predates §2.1, it keeps its value with source `config` or `settings` and is not asked again.                                                                                                                                                                                               |
+| A6   | Assumption: on an unattended install with source `default-unattended`, the start-up warning of §2.1.2 satisfies the first-export notice. The alternative, waiting until an operator opens the UI, would make the unattended default "on but never sent"; owner review requested in decision 0018.                                                                                                                    |
+| A7   | Assumption: examples set `VOXAGENT_ANALYTICS_ENABLED=true` explicitly (not a commented-out `false`) so the opt-out is one visible edit; copying an example records source `env`.                                                                                                                                                                                                                                     |
 
 ## 10. Traceability
 
 | ID         | Tier  | Sections              |
 | :--------- | :---- | :-------------------- |
-| VA-OBS-01  | MVP   | §2, §6                |
+| VA-OBS-01  | MVP   | §2, §2.1, §3.4.6, §6  |
 | VA-OBS-02  | MVP   | §1, §2, §3.4, §6, §11 |
 | VA-OBS-03  | MVP   | §3.5, §6, §11         |
 | VA-OBS-04  | MVP   | §3, §6                |
@@ -604,5 +747,6 @@ Needed by inbound calls and direct conversations (meeting join spec `VA-JOIN-07`
 - **Egress harness.** `VA-OBS-01.AC4` and `VA-OBS-02.AC6` reuse the deployment spec's egress harness; the assertion is "no connection to any intake host", not only "no successful request".
 - **Crash safety.** `VA-OBS-02.AC3` kills the service process (SIGKILL) between writing the outbox and receiving the intake's answer, at several points, and compares the reference intake's accepted set with the recorded events.
 - **Retention.** `VA-OBS-03.AC5` seeds rows with timestamps spread over 40 days, advances the clock, runs the job, and checks the boundary day on both sides; it also lowers the setting and checks the immediate run.
+- **Analytics choice.** `VA-OBS-01.AC6` is part of the wizard end-to-end test (docs and onboarding spec §8); `AC8` is a unit test over the precedence function plus one integration test per environment case; `AC10`'s lint check is proved by its fixtures (§2.1.6 rule 5).
 - **Size and speed.** `VA-OBS-03.AC9` uses a generator that writes catalogue-valid events and hourly rollups; it measures the database file after vacuum.
 - **Not verifiable in the sandbox.** The VoxAgent-operated intake does not exist until Q-60 is answered; until then the only real-intake test is against the reference intake, and the privacy page marks the default intake "not configured in this build".
