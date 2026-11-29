@@ -24,6 +24,7 @@ The "specs" phase of the [workflow](../process/workflow.md). Each spec turns one
 | [meeting-participation.md](meeting-participation.md)           | Meeting participation          | `VA-PART`           | draft  |
 | [deployment-and-service.md](deployment-and-service.md)         | Deployment and service         | `VA-DEPLOY`         | draft  |
 | [analytics-metrics-privacy.md](analytics-metrics-privacy.md)   | Analytics, metrics and privacy | `VA-OBS`, `VA-PRIV` | draft  |
+| [legal-documents.md](legal-documents.md)                       | Legal documents                | `VA-PRIV`           | draft  |
 | [docs-and-onboarding.md](docs-and-onboarding.md)               | Docs and onboarding            | `VA-DOCS`           | draft  |
 
 The next phase, [architecture](../architecture/README.md), shows how these specs fit together as processes, runtime flows and deployments.
