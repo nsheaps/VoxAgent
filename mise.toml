@@ -9,7 +9,7 @@ actionlint = "1.7.12"
 # pin it so local lint matches CI.
 shellcheck = "0.11.0"
 gitleaks = "8.30.1"
-osv-scanner = "2.7.0"
+osv-scanner = "2.7.1"
 
 [env]
 # Nx daemon adds nothing in CI and leaves stray processes in agent sandboxes.
